@@ -114,6 +114,13 @@ Versioning convention:
 > **Direct pushes to `main` are prohibited.** All plugin additions and updates
 > must go through a Pull Request validated by CI.
 
+Submitted plugins must follow the public
+[Orahako SDK contract](https://github.com/Youwenqwq/orahako/blob/main/packages/core/sdk/README.md)
+without relying on host-private globals, internal storage keys, host-owned DOM
+patches, or undeclared native plugins. If a plugin needs a missing host
+extension point, [open a capability request](https://github.com/Youwenqwq/orahako/issues/new?template=plugin-capability-request.yml)
+in `Youwenqwq/orahako` instead of shipping a boundary-crossing workaround.
+
 ### Option 1: Pull Request (any community repository)
 
 1. Create a feature branch from `main`.
