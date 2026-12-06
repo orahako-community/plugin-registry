@@ -13,6 +13,32 @@
   "order": 6,
   "versions": [
     {
+      "version": "1.0.6",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "inject": [
+        "ui",
+        "slots",
+        "router",
+        "navigation",
+        "i18n",
+        "storage",
+        "assets"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "formFactors": [
+        "desktop"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.shell.win98/1.0.6.zip",
+      "sha256": "6275b4a018bd99d017198832d8895253932d23eb92525ece06caf803f2d1727a",
+      "size": 47019,
+      "publishedAt": "2026-12-06T08:11:20Z",
+      "sourceRef": "orahako.shell.win98@1.0.6"
+    },
+    {
       "version": "1.0.5",
       "apiVersion": 1,
       "minAppVersion": "0.15.0",
