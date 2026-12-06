@@ -2,7 +2,7 @@
   "id": "ysu.library-seat",
   "name": "图书馆座位预约",
   "summary": "燕山大学图书馆共享空间座位预约（平面图与列表双视图）、研讨间预约、我的预约管理（暂离/续座/签离/取消）、信用记录与首页总览卡片。",
-  "author": "Orahako",
+  "author": "Youwenqwq",
   "homepage": "https://github.com/Youwenqwq/orahako-plugins/tree/main/plugins/ysu-library-seat",
   "categories": [
     "campus"
@@ -12,6 +12,34 @@
   "trust": "verified",
   "order": 9,
   "versions": [
+    {
+      "version": "1.0.5",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "seat.ysu.edu.cn"
+      ],
+      "inject": [
+        "ui",
+        "router",
+        "i18n",
+        "storage",
+        "provider",
+        "session"
+      ],
+      "requires": {
+        "ysu.provider": "^1.0.0"
+      },
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.0.5.zip",
+      "sha256": "1e9305b4297049a257a3b72aaa365465d0e9c872298304fd6add71cb4ebabdb8",
+      "size": 33246,
+      "publishedAt": "2026-12-06T07:19:52Z",
+      "sourceRef": "ysu.library-seat@1.0.5"
+    },
     {
       "version": "1.0.4",
       "apiVersion": 1,
