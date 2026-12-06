@@ -2,7 +2,7 @@
   "name": "orahako-plugin-registry",
   "version": "1.0.0",
   "private": true,
-  "description": "Curated release metadata for the official Orahako plugins",
+  "description": "Curated release metadata and distribution pipeline for the Orahako community plugin marketplace",
   "license": "GPL-3.0-only",
   "type": "module",
   "engines": {

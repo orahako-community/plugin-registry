@@ -7,9 +7,7 @@ ZIP archives to **GitHub Immutable Releases** and **Cloudflare R2**
 (`https://orahako-cdn.uwen.me/plugins/<id>/<version>.zip`), then synchronizes the
 compact index to EdgeOne KV. Binary `.zip` files are never committed to `main`.
 
-Plugin sources live in their maintainers' own public GitHub repositories (e.g.
-[`Youwenqwq/orahako-plugins`](https://github.com/Youwenqwq/orahako-plugins),
-[`QS-Ling/orahako-plugins`](https://github.com/QS-Ling/orahako-plugins)). All
+Plugin sources live in their maintainers' own public GitHub repositories. All
 repositories follow the same declarative source-build pipeline: Registry CI
 clones each pinned `sourceRef`, builds a deterministic ZIP via `@orahako/cli`,
 and verifies its SHA-256 and permissions before publishing.
