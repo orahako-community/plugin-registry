@@ -2,7 +2,7 @@
   "id": "ysu.meter",
   "name": "空调电费",
   "summary": "燕山大学宿舍空调智能水电表余额、用电趋势与充值记录查询",
-  "author": "Orahako",
+  "author": "Youwenqwq",
   "homepage": "https://github.com/Youwenqwq/orahako-plugins/tree/main/plugins/ysu-meter",
   "categories": [
     "campus"
@@ -12,6 +12,31 @@
   "trust": "verified",
   "order": 10,
   "versions": [
+    {
+      "version": "1.1.1",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "xqh5.17wanxiao.com"
+      ],
+      "inject": [
+        "ui",
+        "slots",
+        "router",
+        "i18n",
+        "storage",
+        "http"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.meter/1.1.1.zip",
+      "sha256": "a73d12fecddcf1327d6745481aa47abddca9c9d3fa9a8a429a7107e5d9e2e107",
+      "size": 12257,
+      "publishedAt": "2026-12-06T07:20:16Z",
+      "sourceRef": "ysu.meter@1.1.1"
+    },
     {
       "version": "1.1.0",
       "apiVersion": 1,
