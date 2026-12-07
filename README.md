@@ -50,7 +50,7 @@ All plugins target **API v1** with SemVer releases starting at **1.0.0**.
 ## Plugin metadata
 
 Every `plugins/<id>.json` contains public display data, release entries, and
-registry-internal provenance (`repository`, `sourcePath`, `sourceRef`, `order`).
+registry-internal provenance (`repository`, `sourcePath`, `sourceRef`).
 The generator strips internal fields from the public index while keeping `trust`
 (`"verified"` or `"unreviewed"`, defaulting to `"verified"`) and optional
 `withdrawn` metadata.

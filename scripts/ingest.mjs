@@ -42,7 +42,6 @@ Options:
   --homepage <url>         HTTPS homepage URL (default: manifest.homepage or repo URL)
   --categories <a,b>       Comma-separated categories (new plugin; default: manifest.categories or kind)
   --source-path <path>     Source path inside repository (optional)
-  --order <int>            Positive display order (new plugin; default: max order + 1)
   --dry-run                Validate and print planned changes without writing any files
   -h, --help               Show this help message
 `
@@ -65,7 +64,6 @@ function parseCli(argv) {
       homepage: { type: "string" },
       categories: { type: "string" },
       "source-path": { type: "string" },
-      order: { type: "string" },
       "dry-run": { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
     },
@@ -106,23 +104,6 @@ function inferGitHubSource(homepage) {
     repository: match[1],
     sourcePath: match[2],
   }
-}
-
-function nextPluginOrder() {
-  let maxOrder = 0
-  if (!fs.existsSync(PLUGINS_DIR)) return 1
-  for (const entry of fs.readdirSync(PLUGINS_DIR, { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith(".json")) continue
-    try {
-      const parsed = JSON.parse(fs.readFileSync(path.join(PLUGINS_DIR, entry.name), "utf8"))
-      if (Number.isSafeInteger(parsed?.order) && parsed.order > maxOrder) {
-        maxOrder = parsed.order
-      }
-    } catch {
-      // Existing metadata issues will be surfaced by buildIndex().
-    }
-  }
-  return maxOrder + 1
 }
 
 function buildReleaseEntry(
@@ -197,17 +178,6 @@ function buildNewPluginMetadata(manifest, release, options) {
         ? `https://github.com/${repository}`
         : undefined
 
-  let order
-  if (options.order !== undefined) {
-    const parsed = Number(options.order)
-    if (!Number.isSafeInteger(parsed) || parsed <= 0) {
-      throw new Error("--order must be a positive integer")
-    }
-    order = parsed
-  } else {
-    order = nextPluginOrder()
-  }
-
   const missing = []
   if (!isNonEmptyString(name)) missing.push("--name (or manifest.name)")
   if (!isNonEmptyString(summary)) missing.push("--summary (or manifest.description)")
@@ -235,7 +205,6 @@ function buildNewPluginMetadata(manifest, release, options) {
     repository,
     ...(isNonEmptyString(sourcePath) ? { sourcePath } : {}),
     trust,
-    order,
     versions: [release],
   }
 }

@@ -57,7 +57,7 @@ const BUNDLE_FIELDS = new Set(["id", "name", "schoolId", "pluginIds"])
 /**
  * Validate a marketplace index against schemaVersion 1 of the public contract.
  *
- * Internal registry fields (`repository`, `sourcePath`, `order`) are
+ * Internal registry fields (`repository`, `sourcePath`) are
  * rejected because the published index must only contain display and release
  * data understood by the client.
  */

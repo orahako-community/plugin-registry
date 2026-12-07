@@ -56,7 +56,6 @@ function makeRawPlugin(overrides = {}) {
     categories: ["utility"],
     repository: "example/demo",
     trust: "verified",
-    order: 1,
     versions: [makeRelease(id)],
     ...overrides,
   }
@@ -142,8 +141,8 @@ test("validatePluginMetadata defaults missing trust to verified and passes throu
   const issues1 = []
   const parsed1 = validatePluginMetadata(rawWithoutTrust, "example.demo.json", issues1)
   assert.deepEqual(issues1, [])
-  assert.equal(parsed1.plugin.trust, "verified")
-  assert.equal("withdrawn" in parsed1.plugin, false)
+  assert.equal(parsed1.trust, "verified")
+  assert.equal("withdrawn" in parsed1, false)
 
   const rawWithWithdrawn = makeRawPlugin({
     trust: "unreviewed",
@@ -152,8 +151,8 @@ test("validatePluginMetadata defaults missing trust to verified and passes throu
   const issues2 = []
   const parsed2 = validatePluginMetadata(rawWithWithdrawn, "example.demo.json", issues2)
   assert.deepEqual(issues2, [])
-  assert.equal(parsed2.plugin.trust, "unreviewed")
-  assert.deepEqual(parsed2.plugin.withdrawn, {
+  assert.equal(parsed2.trust, "unreviewed")
+  assert.deepEqual(parsed2.withdrawn, {
     reason: "Deprecated",
     replacedBy: "example.next",
   })
@@ -217,13 +216,30 @@ test("validatePluginMetadata enforces repository provenance rules independently 
   assert.ok(
     prereleaseIssues.some((m) => m.includes("prerelease version 1.0.2-beta.1 is not allowed"))
   )
+
+  const orderIssues = []
+  validatePluginMetadata(makeRawPlugin({ order: 1 }), "example.demo.json", orderIssues)
+  assert.ok(orderIssues.some((m) => m.includes('unknown field "order"')))
 })
 
-test("buildIndex builds current repository plugins cleanly with verified trust", () => {
+test("buildIndex builds current repository plugins cleanly with verified trust and deterministic order", () => {
   const index = buildIndex()
   assert.ok(index.plugins.length > 0)
+  let previousKey
   for (const plugin of index.plugins) {
     assert.equal(plugin.trust, "verified")
     assert.equal("withdrawn" in plugin, false)
+    const earliest = plugin.versions.reduce(
+      (min, release) => (release.publishedAt < min ? release.publishedAt : min),
+      plugin.versions[0].publishedAt
+    )
+    const key = [earliest, plugin.id]
+    if (previousKey !== undefined) {
+      assert.ok(
+        previousKey[0] < key[0] || (previousKey[0] === key[0] && previousKey[1] < key[1]),
+        `Expected ${previousKey.join("/")} before ${key.join("/")}`
+      )
+    }
+    previousKey = key
   }
 })

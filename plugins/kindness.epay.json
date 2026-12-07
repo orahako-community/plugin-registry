@@ -10,7 +10,6 @@
   "repository": "kindness314/HYS_kindness",
   "sourcePath": "plugins/epay",
   "trust": "verified",
-  "order": 12,
   "versions": [
     {
       "version": "1.0.5",

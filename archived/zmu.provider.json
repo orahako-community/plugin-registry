@@ -8,7 +8,6 @@
   "repository": "Youwenqwq/orahako-official-plugins",
   "sourcePath": "plugins/zmu-provider",
   "trust": "official",
-  "order": 4,
   "versions": [
     {
       "version": "1.0.0",

@@ -10,7 +10,6 @@
   "repository": "Youwenqwq/orahako-plugins",
   "sourcePath": "plugins/ysu-meter",
   "trust": "verified",
-  "order": 10,
   "versions": [
     {
       "version": "1.1.1",

@@ -8,7 +8,6 @@
   "repository": "Youwenqwq/orahako-official-plugins",
   "sourcePath": "plugins/perlica-toybox",
   "trust": "official",
-  "order": 3,
   "versions": [
     {
       "version": "1.0.1",

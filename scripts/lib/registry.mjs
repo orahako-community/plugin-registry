@@ -49,7 +49,6 @@ const PLUGIN_FIELDS = new Set([
   "sourcePath",
   "trust",
   "withdrawn",
-  "order",
   "versions",
 ])
 const RELEASE_FIELDS = new Set([
@@ -89,18 +88,18 @@ export function buildIndex() {
   const plugins = loadPlugins(issues)
   const bundles = loadBundles(issues)
 
-  const orders = new Set()
   const ids = new Set()
-  for (const { order, plugin } of plugins) {
-    if (orders.has(order)) issues.push(`plugins: duplicate order ${order}`)
-    orders.add(order)
+  for (const plugin of plugins) {
     if (ids.has(plugin.id)) issues.push(`plugins: duplicate plugin id ${plugin.id}`)
     ids.add(plugin.id)
   }
-  plugins.sort((left, right) => left.order - right.order)
+  plugins.sort((left, right) => {
+    const timeDiff = earliestPublishedAt(left).localeCompare(earliestPublishedAt(right))
+    return timeDiff !== 0 ? timeDiff : left.id.localeCompare(right.id)
+  })
 
   let updatedAt
-  for (const { plugin } of plugins) {
+  for (const plugin of plugins) {
     for (const release of plugin.versions) {
       if (updatedAt === undefined || release.publishedAt > updatedAt) {
         updatedAt = release.publishedAt
@@ -114,11 +113,21 @@ export function buildIndex() {
   const index = {
     schemaVersion: SCHEMA_VERSION,
     updatedAt,
-    plugins: plugins.map(({ plugin }) => plugin),
+    plugins,
   }
   if (bundles.length > 0) index.bundles = bundles
 
   return validatePublicIndex(index)
+}
+
+function earliestPublishedAt(plugin) {
+  let earliest = plugin.versions[0].publishedAt
+  for (let i = 1; i < plugin.versions.length; i += 1) {
+    if (plugin.versions[i].publishedAt < earliest) {
+      earliest = plugin.versions[i].publishedAt
+    }
+  }
+  return earliest
 }
 
 function readJsonFile(file, label, issues) {
@@ -248,7 +257,6 @@ export function validatePluginMetadata(raw, fileName, issues) {
       issues.push(`${where}: sourcePath must be a safe package-relative path when present`)
     }
   }
-  if (!isPositiveInteger(raw.order)) issues.push(`${where}: order must be a positive integer`)
 
   if (!Array.isArray(raw.versions) || raw.versions.length === 0) {
     issues.push(`${where}: versions must be a non-empty array`)
@@ -285,7 +293,7 @@ export function validatePluginMetadata(raw, fileName, issues) {
 
   if (issues.length > start) return undefined
 
-  const plugin = {
+  return {
     id: raw.id,
     name: raw.name,
     summary: raw.summary,
@@ -297,7 +305,6 @@ export function validatePluginMetadata(raw, fileName, issues) {
     categories: [...raw.categories],
     versions: releases,
   }
-  return { order: raw.order, plugin }
 }
 
 function validateReleaseMetadata(raw, pluginId, repository, where, issues) {

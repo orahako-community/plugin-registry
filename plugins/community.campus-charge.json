@@ -10,7 +10,6 @@
   "repository": "QS-Ling/orahako-plugins",
   "sourcePath": "plugins/campus-charge",
   "trust": "verified",
-  "order": 7,
   "versions": [
     {
       "version": "1.0.2",

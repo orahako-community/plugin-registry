@@ -10,7 +10,6 @@
   "repository": "QS-Ling/orahako-plugins",
   "sourcePath": "plugins/theme-yuna",
   "trust": "verified",
-  "order": 1,
   "versions": [
     {
       "version": "1.2.2",
