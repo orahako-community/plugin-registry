@@ -16,13 +16,14 @@ import {
   isPositiveInteger,
   isSafePackagePath,
   expectedZipUrl,
+  validateCategoryList,
   validateDeclaredHostList,
   validatePluginDependencies,
   validateServiceNameList,
   validateWithdrawn,
 } from "./rules.mjs"
 
-const INDEX_FIELDS = new Set(["schemaVersion", "updatedAt", "plugins", "bundles"])
+const INDEX_FIELDS = new Set(["schemaVersion", "updatedAt", "plugins", "bundles", "categories"])
 const PLUGIN_FIELDS = new Set([
   "id",
   "name",
@@ -87,6 +88,9 @@ export function validatePublicIndex(input) {
   }
 
   if (input.bundles !== undefined) validateBundles(input.bundles, issues)
+  if (input.categories !== undefined) {
+    validateCategoryList(input.categories, "index: categories", issues)
+  }
 
   if (issues.length > 0) throw new RegistryError(issues)
   return input

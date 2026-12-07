@@ -242,4 +242,29 @@ test("buildIndex builds current repository plugins cleanly with verified trust a
     }
     previousKey = key
   }
+  assert.ok(index.categories.some((c) => c.id === "redshitone" && c.icon === "zap"))
+})
+
+test("validatePublicIndex accepts valid categories and rejects malformed categories", () => {
+  const valid = makePublicIndex()
+  valid.categories = [
+    {
+      id: "redshitone",
+      labels: { zh: "赤石科技", en: "Redshitone Tech" },
+      icon: "zap",
+    },
+  ]
+  assert.deepEqual(validatePublicIndex(valid).categories, valid.categories)
+
+  for (const [categories, pattern] of [
+    ["not-an-array", /categories must be an array/],
+    [[{ id: "Bad_ID", labels: { zh: "坏" } }], /id must be a lowercase slug/],
+    [[{ id: "dup", labels: { zh: "1" } }, { id: "dup", labels: { zh: "2" } }], /duplicate category id dup/],
+    [[{ id: "empty", labels: {} }], /labels must be a non-empty locale map/],
+    [[{ id: "blank", labels: { zh: "   " } }], /labels\.zh must be a non-empty string/],
+    [[{ id: "badicon", labels: { zh: "ok" }, icon: "" }], /icon must be a non-empty string/],
+    [[{ id: "extra", labels: { zh: "ok" }, order: 1 }], /unknown field "order"/],
+  ]) {
+    assert.throws(() => validatePublicIndex({ ...makePublicIndex(), categories }), pattern)
+  }
 })

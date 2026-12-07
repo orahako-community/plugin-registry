@@ -27,6 +27,7 @@ export const MARKET_INDEX_URL =
   "https://raw.githubusercontent.com/orahako-community/plugin-registry/index/plugins.json"
 
 export const PLUGIN_ID_PATTERN = /^[a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)*$/
+export const CATEGORY_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export const ISO_TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/
 export const SHA256_PATTERN = /^[a-f0-9]{64}$/
 
@@ -180,6 +181,66 @@ export function validatePluginDependencies(value, pluginId, where, issues) {
 }
 
 const WITHDRAWN_FIELDS = new Set(["reason", "replacedBy"])
+const CATEGORY_FIELDS = new Set(["id", "labels", "icon"])
+
+/**
+ * Validate a `categories` list defining marketplace category order, localized
+ * labels, and optional icon names.
+ *
+ * Returns normalized shallow copies for valid entries while recording every
+ * schema issue into `issues`.
+ */
+export function validateCategoryList(categories, where, issues) {
+  if (!Array.isArray(categories)) {
+    issues.push(`${where}: categories must be an array`)
+    return []
+  }
+  const ids = new Set()
+  const normalized = []
+  categories.forEach((entry, index) => {
+    const entryWhere = `${where}[${index}]`
+    const start = issues.length
+    if (!isPlainObject(entry)) {
+      issues.push(`${entryWhere}: must be an object`)
+      return
+    }
+    for (const key of Object.keys(entry)) {
+      if (!CATEGORY_FIELDS.has(key)) issues.push(`${entryWhere}: unknown field "${key}"`)
+    }
+    if (!isNonEmptyString(entry.id) || !CATEGORY_ID_PATTERN.test(entry.id)) {
+      issues.push(`${entryWhere}: id must be a lowercase slug (e.g. "redshitone")`)
+    } else if (ids.has(entry.id)) {
+      issues.push(`${entryWhere}: duplicate category id ${entry.id}`)
+    } else {
+      ids.add(entry.id)
+    }
+
+    const labels = {}
+    if (!isPlainObject(entry.labels) || Object.keys(entry.labels).length === 0) {
+      issues.push(`${entryWhere}: labels must be a non-empty locale map`)
+    } else {
+      for (const [locale, text] of Object.entries(entry.labels)) {
+        if (!isNonEmptyString(locale) || !isNonEmptyString(text)) {
+          issues.push(`${entryWhere}: labels.${locale} must be a non-empty string`)
+        } else {
+          labels[locale] = text.trim()
+        }
+      }
+    }
+
+    if (entry.icon !== undefined && !isNonEmptyString(entry.icon)) {
+      issues.push(`${entryWhere}: icon must be a non-empty string when present`)
+    }
+
+    if (issues.length > start) return
+    normalized.push({
+      id: entry.id,
+      labels,
+      ...(entry.icon !== undefined ? { icon: entry.icon.trim() } : {}),
+    })
+  })
+  return normalized
+}
 
 /**
  * Validate an optional `withdrawn` soft-withdrawal object on a plugin entry.

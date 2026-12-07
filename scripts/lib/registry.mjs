@@ -24,6 +24,7 @@ import {
   isPositiveInteger,
   isSafePackagePath,
   expectedZipUrl,
+  validateCategoryList,
   validateDeclaredHostList,
   validatePluginDependencies,
   validateServiceNameList,
@@ -34,6 +35,7 @@ import { validatePublicIndex } from "./schema.mjs"
 export const REPO_ROOT = fileURLToPath(new URL("../../", import.meta.url))
 export const PLUGINS_DIR = path.join(REPO_ROOT, "plugins")
 export const BUNDLES_FILE = path.join(REPO_ROOT, "bundles.json")
+export const CATEGORIES_FILE = path.join(REPO_ROOT, "categories.json")
 export const DIST_DIR = path.join(REPO_ROOT, "dist")
 export const DIST_INDEX = path.join(DIST_DIR, "plugins.json")
 
@@ -77,8 +79,9 @@ export function serializeJson(value) {
 }
 
 /**
- * Read every `plugins/*.json` file and `bundles.json`, validate the curated
- * metadata, and return the public schemaVersion 1 marketplace index.
+ * Read every `plugins/*.json` file, `bundles.json`, and `categories.json`,
+ * validate the curated metadata, and return the public schemaVersion 1
+ * marketplace index.
  *
  * Internal registry fields are intentionally dropped here: the result only
  * contains fields declared by `packages/core/sdk/src/market.ts`.
@@ -87,6 +90,7 @@ export function buildIndex() {
   const issues = []
   const plugins = loadPlugins(issues)
   const bundles = loadBundles(issues)
+  const categories = loadCategories(issues)
 
   const ids = new Set()
   for (const plugin of plugins) {
@@ -116,6 +120,7 @@ export function buildIndex() {
     plugins,
   }
   if (bundles.length > 0) index.bundles = bundles
+  if (categories.length > 0) index.categories = categories
 
   return validatePublicIndex(index)
 }
@@ -562,4 +567,17 @@ function loadBundles(issues) {
     })
   })
   return bundles
+}
+
+function loadCategories(issues) {
+  const raw = readJsonFile(CATEGORIES_FILE, "categories.json", issues)
+  if (raw === undefined) return []
+  if (!isPlainObject(raw)) {
+    issues.push("categories.json: must be a JSON object")
+    return []
+  }
+  for (const key of Object.keys(raw)) {
+    if (key !== "categories") issues.push(`categories.json: unknown field "${key}"`)
+  }
+  return validateCategoryList(raw.categories, "categories.json: categories", issues)
 }

@@ -20,6 +20,7 @@ The committed `main` branch is the release channel:
 plugins/<plugin-id>.json             Curated display and release metadata (no binary ZIPs)
 archived/<plugin-id>.json            Hidden plugin metadata excluded from the index
 bundles.json                         Curated school bundles
+categories.json                      Curated marketplace category definitions and translations
 scripts/generate.mjs                 Generate gitignored dist/plugins.json offline
 scripts/sync-index.mjs               Publish a compact index to EdgeOne KV
 scripts/ingest.mjs                   Ingest a built ZIP into metadata (without committing ZIP)
