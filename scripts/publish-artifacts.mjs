@@ -13,7 +13,7 @@ import {
   releaseTag,
   reportError,
 } from "./lib/rules.mjs"
-import { buildPluginArchiveFromSource, downloadArchiveBytes } from "./lib/source-builder.mjs"
+import { downloadArchiveBytes } from "./lib/source-builder.mjs"
 
 function ghReleaseExists(tag) {
   try {
@@ -57,7 +57,7 @@ function createGhRelease(tag, assetFile, { plugin, release, rawPlugin, rawReleas
   )
 }
 
-async function resolveArchiveBytes({ plugin, release, rawPlugin, rawRelease, releaseExists }) {
+async function resolveArchiveBytes({ plugin, release, releaseExists }) {
   const label = `${plugin.id}@${release.version}`
   const localPath = path.join(DIST_DIR, releaseArtifactPath(plugin.id, release.version))
   if (fs.existsSync(localPath)) {
@@ -66,15 +66,13 @@ async function resolveArchiveBytes({ plugin, release, rawPlugin, rawRelease, rel
   if (releaseExists) {
     return downloadArchiveBytes(githubReleaseArchiveUrl(plugin.id, release.version), label)
   }
-  if (rawRelease.sourceRef && rawPlugin.repository) {
-    return buildPluginArchiveFromSource({
-      repository: rawPlugin.repository,
-      sourceRef: rawRelease.sourceRef,
-      sourcePath: rawPlugin.sourcePath,
-      label,
-    })
+  try {
+    return await downloadArchiveBytes(release.zipUrl, label)
+  } catch (error) {
+    throw new Error(
+      `${label}: archive missing from staged dist/ artifact and mirrors (${error instanceof Error ? error.message : String(error)}); run prepare:artifacts in an unprivileged build job first`
+    )
   }
-  return downloadArchiveBytes(release.zipUrl, label)
 }
 
 async function main() {
@@ -118,8 +116,6 @@ async function main() {
       const bytes = await resolveArchiveBytes({
         plugin,
         release,
-        rawPlugin,
-        rawRelease,
         releaseExists,
       })
       verifyArchive(bytes, plugin, release)

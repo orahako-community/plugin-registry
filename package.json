@@ -15,6 +15,7 @@
     "sync:index": "node scripts/sync-index.mjs",
     "ingest": "node scripts/ingest.mjs",
     "ingest:source": "node scripts/ingest-source.mjs",
+    "prepare:artifacts": "node scripts/prepare-artifacts.mjs",
     "publish:artifacts": "node scripts/publish-artifacts.mjs",
     "validate": "node scripts/validate-artifacts.mjs",
     "check:immutable": "node scripts/check-immutability.mjs"
@@ -22,5 +23,9 @@
   "dependencies": {
     "fflate": "^0.8.3",
     "semver": "^7.8.2"
+  },
+  "devDependencies": {
+    "@orahako/cli": "0.3.6",
+    "@orahako/sdk": "0.3.6"
   }
 }

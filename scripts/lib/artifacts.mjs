@@ -52,7 +52,7 @@ export function inspectArchive(bytes, label = "archive") {
  * declared entry, styles and icon files, and dependency metadata
  * (`inject`/`provides`/`requires`/`nativeCapabilities`) matching the manifest.
  */
-export function verifyArchive(bytes, plugin, release) {
+export function verifyArchive(bytes, plugin, release, options = {}) {
   const label = `${plugin.id}@${release.version}`
   const { manifest, files, sha256, size } = inspectArchive(bytes, label)
 
@@ -63,7 +63,7 @@ export function verifyArchive(bytes, plugin, release) {
     throw new Error(`${label}: sha256 mismatch (registry ${release.sha256}, downloaded ${sha256})`)
   }
 
-  verifyManifest(manifest, plugin, release, files, label)
+  verifyManifest(manifest, plugin, release, files, label, options)
 }
 
 function extractArchive(bytes, label) {
@@ -142,7 +142,7 @@ function requireManifestFile(manifest, field, files, label) {
   }
 }
 
-function verifyManifest(manifest, plugin, release, files, label) {
+function verifyManifest(manifest, plugin, release, files, label, options = {}) {
   if (manifest.id !== plugin.id) {
     throw new Error(
       `${label}: manifest id ${JSON.stringify(manifest.id)} does not match ${plugin.id}`
@@ -173,6 +173,7 @@ function verifyManifest(manifest, plugin, release, files, label) {
   verifyRequires(manifest, release, label)
   verifyMetadataList(manifest, release, "nativeCapabilities", label)
   verifyMetadataList(manifest, release, "hosts", label)
+  verifyCustomHosts(manifest, release, label, options)
 
   requireManifestFile(manifest, "entry", files, label)
 
@@ -217,6 +218,23 @@ function verifyMetadataList(manifest, release, field, label) {
   if (actual.length !== expected.length || actual.some((entry, index) => entry !== expected[index])) {
     throw new Error(
       `${label}: manifest ${field} ${JSON.stringify(declared ?? [])} does not match registry ${JSON.stringify(release[field] ?? [])}`
+    )
+  }
+}
+
+/** Assert that `customHosts` disclosure matches the ZIP manifest. */
+function verifyCustomHosts(manifest, release, label, options) {
+  if (manifest.customHosts !== undefined && typeof manifest.customHosts !== "boolean") {
+    throw new Error(`${label}: manifest customHosts must be a boolean when present`)
+  }
+  // Historical releases published before customHosts support may omit it in metadata;
+  // enforce strict parity on all new releases and whenever metadata declares customHosts.
+  if (!options.strictCustomHosts && release.customHosts === undefined) {
+    return
+  }
+  if (manifest.customHosts !== release.customHosts) {
+    throw new Error(
+      `${label}: manifest customHosts ${JSON.stringify(manifest.customHosts)} does not match registry ${JSON.stringify(release.customHosts)}`
     )
   }
 }

@@ -42,6 +42,7 @@ const RELEASE_FIELDS = new Set([
   "minAppVersion",
   "nativeCapabilities",
   "hosts",
+  "customHosts",
   "inject",
   "provides",
   "requires",
@@ -190,6 +191,9 @@ function validateRelease(release, where, pluginId, versions, issues) {
   }
   if (release.hosts !== undefined) {
     validateDeclaredHostList(release.hosts, where, issues)
+  }
+  if (release.customHosts !== undefined && typeof release.customHosts !== "boolean") {
+    issues.push(`${where}: customHosts must be a boolean when present`)
   }
   if (release.inject !== undefined) {
     validateServiceNameList(release.inject, "inject", where, issues)

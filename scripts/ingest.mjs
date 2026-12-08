@@ -123,6 +123,9 @@ function buildReleaseEntry(
   if (Array.isArray(manifest.hosts) && manifest.hosts.length > 0) {
     release.hosts = [...manifest.hosts]
   }
+  if (typeof manifest.customHosts === "boolean") {
+    release.customHosts = manifest.customHosts
+  }
   if (Array.isArray(manifest.inject) && manifest.inject.length > 0) {
     release.inject = [...manifest.inject]
   }
@@ -286,7 +289,7 @@ function main() {
     ? buildNewPluginMetadata(manifest, release, options)
     : updateExistingPluginMetadata(existingMeta, manifest, release)
 
-  verifyArchive(bytes, nextMeta, release)
+  verifyArchive(bytes, nextMeta, release, { strictCustomHosts: true })
 
   if (options["dry-run"]) {
     console.log(`[dry-run] ${isNewPlugin ? "Create" : "Update"} plugins/${manifest.id}.json`)

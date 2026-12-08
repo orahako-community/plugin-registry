@@ -24,8 +24,9 @@ categories.json                      Curated marketplace category definitions an
 scripts/generate.mjs                 Generate gitignored dist/plugins.json offline
 scripts/sync-index.mjs               Publish a compact index to EdgeOne KV
 scripts/ingest.mjs                   Ingest a built ZIP into metadata (without committing ZIP)
-scripts/ingest-source.mjs            Build from pinned GitHub sourceRef via @orahako/cli
-scripts/publish-artifacts.mjs        Publish missing releases to Immutable Releases + R2
+scripts/ingest-source.mjs            Build from pinned GitHub sourceRef via pinned @orahako/cli
+scripts/prepare-artifacts.mjs        Stage missing release archives in an unprivileged build step
+scripts/publish-artifacts.mjs        Publish staged/mirrored releases to Immutable Releases + R2
 scripts/validate-artifacts.mjs       Rebuild/verify release archives & generate PR audit summary
 ```
 
@@ -90,6 +91,7 @@ Release fields:
 | `minAppVersion` | Optional minimum app SemVer |
 | `nativeCapabilities` | Optional unique versioned capability IDs |
 | `hosts` | Optional unique lowercase external hostnames |
+| `customHosts` | Optional boolean (`true` when connecting to user-configured external servers) |
 | `inject`, `provides` | Optional unique root service names |
 | `requires` | Optional plugin ID to SemVer range map |
 | `platforms` | Non-empty subset of `web` and `android` |
@@ -99,8 +101,11 @@ Release fields:
 | `publishedAt` | ISO-8601 UTC timestamp |
 | `changelog` | Optional non-empty release note |
 
-`inject`, `provides`, `requires`, `nativeCapabilities`, and `hosts` must match
-the ZIP manifest.
+`inject`, `provides`, `requires`, `nativeCapabilities`, `hosts`, and `customHosts`
+must match the ZIP manifest. Source builds require a frozen lockfile
+(`pnpm-lock.yaml` or `package-lock.json`) when dependencies are declared, run
+installs with `--ignore-scripts` and a minimal sanitized environment, and pack
+exclusively with the registry's pinned `@orahako/cli`.
 
 Versioning convention:
 - The registry only accepts stable SemVer releases (`MAJOR.MINOR.PATCH`); prerelease
@@ -175,16 +180,22 @@ pnpm run ingest:source --repository owner/repo --ref <sha>  # build from pinned 
 pnpm run generate                                           # validate metadata and write dist/plugins.json
 pnpm run validate                                           # rebuild/verify release archives against metadata
 pnpm run check:immutable                                    # verify published releases remain immutable
-pnpm run publish:artifacts                                  # publish missing archives to GitHub Releases + R2
+pnpm run prepare:artifacts                                  # stage missing release archives locally (no secrets)
+pnpm run publish:artifacts                                  # publish staged/mirrored archives to GitHub Releases + R2
 REGISTRY_TOKEN=... pnpm run sync:index                      # publish compact JSON to EdgeOne KV
 ```
 
 ## CI
 
-- **Pull Requests (`registry.yml` → `verify`)**: generates the index, enforces
-  release immutability, rebuilds changed releases from `sourceRef` to verify
-  manifests and SHA-256, and posts a permission diff audit comment.
-- **Push to `main` (`registry.yml` → `publish-index`)**: publishes missing
-  archives to GitHub Immutable Releases + Cloudflare R2, updates `plugins.json`
-  on the `index` branch for GitHub Raw fallback, and syncs the compact index to
-  EdgeOne KV (payload cap 256 KiB; `REGISTRY_SYNC_URL` overrides the endpoint).
+- **Pull Requests (`registry.yml` → `verify`)**: runs with `persist-credentials: false`
+  and no publish secrets; generates the index, enforces release immutability,
+  rebuilds changed releases from `sourceRef` to verify manifests and SHA-256, and
+  posts a permission diff audit comment (`hosts`, `customHosts`, `inject`,
+  `provides`, `nativeCapabilities`).
+- **Push to `main` (`registry.yml` → `verify` → `publish-index`)**: `verify` stages
+  any missing release archives in an unprivileged job without R2 or write tokens
+  and uploads them as workflow artifacts; `publish-index` downloads and verifies
+  the staged archives (never executing plugin source code), publishes to GitHub
+  Immutable Releases + Cloudflare R2, updates `plugins.json` on the `index`
+  branch, and syncs the compact index to EdgeOne KV (payload cap 256 KiB;
+  `REGISTRY_SYNC_URL` overrides the endpoint).

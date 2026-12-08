@@ -59,6 +59,7 @@ const RELEASE_FIELDS = new Set([
   "minAppVersion",
   "nativeCapabilities",
   "hosts",
+  "customHosts",
   "inject",
   "provides",
   "requires",
@@ -372,6 +373,15 @@ function validateReleaseMetadata(raw, pluginId, repository, where, issues) {
     hosts = validateDeclaredHostList(raw.hosts, where, issues)
   }
 
+  let customHosts
+  if (raw.customHosts !== undefined) {
+    if (typeof raw.customHosts !== "boolean") {
+      issues.push(`${where}: customHosts must be a boolean when present`)
+    } else {
+      customHosts = raw.customHosts
+    }
+  }
+
   let inject
   if (raw.inject !== undefined) {
     inject = validateServiceNameList(raw.inject, "inject", where, issues)
@@ -487,6 +497,7 @@ function validateReleaseMetadata(raw, pluginId, repository, where, issues) {
     ...(minAppVersion !== undefined ? { minAppVersion } : {}),
     ...(nativeCapabilities !== undefined ? { nativeCapabilities } : {}),
     ...(hosts !== undefined ? { hosts } : {}),
+    ...(customHosts !== undefined ? { customHosts } : {}),
     ...(inject !== undefined ? { inject } : {}),
     ...(provides !== undefined ? { provides } : {}),
     ...(requires !== undefined ? { requires } : {}),

@@ -126,14 +126,20 @@ async function main() {
         rawRelease,
         isNew,
       })
-      verifyArchive(bytes, plugin, release)
+      verifyArchive(bytes, plugin, release, { strictCustomHosts: isNew })
       console.log(`ok ${label} <- ${source}`)
 
       if (isNew) {
         const prevVersions = plugin.versions.filter((v) => v.version !== release.version)
         const prev = prevVersions[0]
+        const customHostsChanged = Boolean(prev?.customHosts) !== Boolean(release.customHosts)
         const diffs = [
           formatListDiff("hosts", prev?.hosts, release.hosts),
+          ...(customHostsChanged
+            ? [
+                `- **customHosts**: \`${Boolean(prev?.customHosts)}\` → \`${Boolean(release.customHosts)}\``,
+              ]
+            : []),
           formatListDiff("inject", prev?.inject, release.inject),
           formatListDiff("provides", prev?.provides, release.provides),
           formatListDiff("nativeCapabilities", prev?.nativeCapabilities, release.nativeCapabilities),
@@ -154,7 +160,9 @@ async function main() {
             : []),
           ...(diffs.length > 0
             ? ["", "**Permission / Capability Changes vs Previous Release:**", ...diffs]
-            : ["- **Permissions**: No changes to `hosts`, `inject`, `provides`, or `nativeCapabilities`."]),
+            : [
+                "- **Permissions**: No changes to `hosts`, `customHosts`, `inject`, `provides`, or `nativeCapabilities`.",
+              ]),
         ]
         auditSections.push(lines.join("\n"))
       }

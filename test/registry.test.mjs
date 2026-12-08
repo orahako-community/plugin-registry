@@ -1,5 +1,11 @@
 import assert from "node:assert/strict"
+import crypto from "node:crypto"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
 import test from "node:test"
+import { zipSync } from "fflate"
+import { verifyArchive } from "../scripts/lib/artifacts.mjs"
 import { buildIndex, validatePluginMetadata } from "../scripts/lib/registry.mjs"
 import {
   DEFAULT_TRUST_LEVEL,
@@ -8,6 +14,10 @@ import {
   expectedZipUrl,
 } from "../scripts/lib/rules.mjs"
 import { validatePublicIndex } from "../scripts/lib/schema.mjs"
+import {
+  buildSanitizedEnv,
+  resolveDependencyInstallPlan,
+} from "../scripts/lib/source-builder.mjs"
 
 function makeRelease(pluginId = "example.demo", version = "1.0.0", overrides = {}) {
   return {
@@ -266,5 +276,135 @@ test("validatePublicIndex accepts valid categories and rejects malformed categor
     [[{ id: "extra", labels: { zh: "ok" }, order: 1 }], /unknown field "order"/],
   ]) {
     assert.throws(() => validatePublicIndex({ ...makePublicIndex(), categories }), pattern)
+  }
+})
+
+test("customHosts boolean is validated and enforced on new release archives", () => {
+  const validIndex = makePublicIndex({
+    versions: [makeRelease("example.demo", "1.0.0", { customHosts: true })],
+  })
+  assert.equal(validatePublicIndex(validIndex).plugins[0].versions[0].customHosts, true)
+
+  assert.throws(
+    () =>
+      validatePublicIndex(
+        makePublicIndex({
+          versions: [makeRelease("example.demo", "1.0.0", { customHosts: "yes" })],
+        })
+      ),
+    /customHosts must be a boolean when present/
+  )
+
+  const issues = []
+  validatePluginMetadata(
+    makeRawPlugin({
+      versions: [makeRelease("example.demo", "1.0.0", { customHosts: "yes" })],
+    }),
+    "example.demo.json",
+    issues
+  )
+  assert.ok(issues.some((m) => m.includes("customHosts must be a boolean when present")))
+
+  const encoder = new TextEncoder()
+  const zipBytes = zipSync({
+    "manifest.json": encoder.encode(
+      JSON.stringify({
+        id: "example.demo",
+        name: "Demo Plugin",
+        version: "1.0.0",
+        apiVersion: 1,
+        kind: "feature",
+        entry: "dist/index.js",
+        customHosts: true,
+      })
+    ),
+    "dist/index.js": encoder.encode("export default { apply() {} }\n"),
+  })
+  const sha256 = crypto.createHash("sha256").update(zipBytes).digest("hex")
+  const plugin = makePublicPlugin()
+  const releaseMissingCustomHosts = makeRelease("example.demo", "1.0.0", {
+    sha256,
+    size: zipBytes.byteLength,
+  })
+  assert.throws(
+    () => verifyArchive(zipBytes, plugin, releaseMissingCustomHosts, { strictCustomHosts: true }),
+    /manifest customHosts true does not match registry undefined/
+  )
+
+  const releaseWithCustomHosts = makeRelease("example.demo", "1.0.0", {
+    customHosts: true,
+    sha256,
+    size: zipBytes.byteLength,
+  })
+  verifyArchive(zipBytes, plugin, releaseWithCustomHosts, { strictCustomHosts: true })
+})
+
+test("source-builder strips secrets from child env and requires frozen lockfiles", () => {
+  const sanitized = buildSanitizedEnv({
+    PATH: "/usr/bin",
+    HOME: "/tmp/home",
+    HTTPS_PROXY: "http://proxy.local:8080",
+    GH_TOKEN: "ghs_secret",
+    GITHUB_TOKEN: "ghp_secret",
+    R2_ACCESS_KEY_ID: "r2_key",
+    R2_SECRET_ACCESS_KEY: "r2_secret",
+    REGISTRY_TOKEN: "reg_secret",
+    AUTO_MERGE_TOKEN: "auto_secret",
+    npm_config_authToken: "npm_secret",
+  })
+
+  assert.equal(sanitized.PATH, "/usr/bin")
+  assert.equal(sanitized.HOME, "/tmp/home")
+  assert.equal(sanitized.HTTPS_PROXY, "http://proxy.local:8080")
+  assert.equal(sanitized.npm_config_ignore_scripts, "true")
+  for (const forbidden of [
+    "GH_TOKEN",
+    "GITHUB_TOKEN",
+    "R2_ACCESS_KEY_ID",
+    "R2_SECRET_ACCESS_KEY",
+    "REGISTRY_TOKEN",
+    "AUTO_MERGE_TOKEN",
+    "npm_config_authToken",
+  ]) {
+    assert.equal(forbidden in sanitized, false)
+  }
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "orahako-builder-test-"))
+  try {
+    const noDepsDir = path.join(tmpDir, "no-deps")
+    fs.mkdirSync(noDepsDir)
+    fs.writeFileSync(path.join(noDepsDir, "package.json"), JSON.stringify({ name: "zero-deps" }))
+    assert.equal(resolveDependencyInstallPlan(noDepsDir, noDepsDir, "zero-deps"), null)
+
+    const missingLockDir = path.join(tmpDir, "missing-lock")
+    fs.mkdirSync(missingLockDir)
+    fs.writeFileSync(
+      path.join(missingLockDir, "package.json"),
+      JSON.stringify({ name: "needs-lock", dependencies: { "lucide-react": "^1.0.0" } })
+    )
+    assert.throws(
+      () => resolveDependencyInstallPlan(missingLockDir, missingLockDir, "needs-lock"),
+      /missing pnpm-lock\.yaml or package-lock\.json/
+    )
+
+    const pnpmLockDir = path.join(tmpDir, "pnpm-locked")
+    fs.mkdirSync(pnpmLockDir)
+    fs.writeFileSync(path.join(pnpmLockDir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n")
+    assert.deepEqual(resolveDependencyInstallPlan(pnpmLockDir, pnpmLockDir, "pnpm-locked"), {
+      cmd: "pnpm",
+      args: ["install", "--frozen-lockfile", "--ignore-scripts"],
+      cwd: pnpmLockDir,
+    })
+
+    const npmLockDir = path.join(tmpDir, "npm-locked")
+    fs.mkdirSync(npmLockDir)
+    fs.writeFileSync(path.join(npmLockDir, "package-lock.json"), "{}\n")
+    assert.deepEqual(resolveDependencyInstallPlan(npmLockDir, npmLockDir, "npm-locked"), {
+      cmd: "npm",
+      args: ["ci", "--ignore-scripts"],
+      cwd: npmLockDir,
+    })
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true })
   }
 })
