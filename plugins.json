@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T12:54:48Z",
+  "updatedAt": "2026-12-09T12:58:02Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1675,6 +1675,85 @@
           "size": 37581,
           "publishedAt": "2026-12-08T13:24:13Z",
           "changelog": "首个正式版：保持原版启动加载界面并延迟至 5 秒，叠加纯 CSS/SVG 摇一摇动画提示，5 秒内 3° 摇一摇或点击屏幕随机打开浏览器跳转目标网页。"
+        }
+      ]
+    },
+    {
+      "id": "ysu.bus",
+      "name": "校园班车",
+      "summary": "燕山大学东西校区通勤班车实时时刻表、站点预计到站与下班车倒计时",
+      "author": "liugu2023",
+      "trust": "verified",
+      "homepage": "https://github.com/liugu2023/ysu-bus",
+      "categories": [
+        "campus"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "hosts": [
+            "ehall.ysu.edu.cn"
+          ],
+          "inject": [
+            "storage",
+            "i18n",
+            "ui",
+            "slots",
+            "router",
+            "session",
+            "provider"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.bus/1.0.0.zip",
+          "sha256": "b590292739e9bc123a6283d71957b0183038f97975aea8333fcd2c173868b68e",
+          "size": 27736,
+          "publishedAt": "2026-12-09T12:58:02Z",
+          "changelog": "首个正式版：直连燕山大学办事大厅实时同步东西校区班车时刻表，支持站点切换、预计到站倒计时、20:30 后艺术与设计学院截断提示及首页总览卡片。"
+        }
+      ]
+    },
+    {
+      "id": "ysu.tuition-payback",
+      "name": "学费回本",
+      "summary": "联动燕大缴费平台真实学费与个人课表，实时计算每节课价值、上课每秒回本进度与翘课损失账单",
+      "author": "liugu2023",
+      "trust": "verified",
+      "homepage": "https://github.com/liugu2023/ysu-tuition-payback",
+      "categories": [
+        "toybox",
+        "campus"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "hosts": [
+            "epay.ysu.edu.cn"
+          ],
+          "inject": [
+            "storage",
+            "i18n",
+            "ui",
+            "slots",
+            "router",
+            "session",
+            "provider"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.tuition-payback/1.0.0.zip",
+          "sha256": "744140543c4befc4776749566e44d7f0e22efffc69729cc62a614ceedf227e26",
+          "size": 29814,
+          "publishedAt": "2026-12-09T12:58:02Z",
+          "changelog": "首个正式版：自动联动燕大缴费平台实缴学费与教务课表，支持上课每秒实时回本计数、今日课表一键翘课记账、各科身价榜及首页总览卡片。"
         }
       ]
     }
