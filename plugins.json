@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T13:45:03Z",
+  "updatedAt": "2026-12-09T14:52:08Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1784,6 +1784,40 @@
           "size": 29814,
           "publishedAt": "2026-12-09T12:58:02Z",
           "changelog": "首个正式版：自动联动燕大缴费平台实缴学费与教务课表，支持上课每秒实时回本计数、今日课表一键翘课记账、各科身价榜及首页总览卡片。"
+        }
+      ]
+    },
+    {
+      "id": "liugu.eula-hell",
+      "name": "强制细读用户协议",
+      "summary": "进入应用强制细读 8000 字《酸橙盒不挂科免责协议》：滚太快强制打回重读，滑到底还得通过离谱随堂抽考才能点同意。",
+      "author": "liugu2023",
+      "trust": "verified",
+      "homepage": "https://github.com/liugu2023/orahako-eula-hell",
+      "categories": [
+        "redshitone"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "inject": [
+            "slots",
+            "router",
+            "storage",
+            "i18n",
+            "ui"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.eula-hell/1.0.0.zip",
+          "sha256": "bfe78d682a51fc5866b19a5377f716fb43e2c9856fb240cfa99a370e2b5c2178",
+          "size": 24703,
+          "publishedAt": "2026-12-09T14:52:08Z",
+          "changelog": "首个正式版：进入应用强制细读 13 章 8,093 字《酸橙盒不挂科免责协议》，内置反超速滚屏回弹、最低细读倒计时、底部随机随堂抽考、多档触发与受苦战绩统计，以及 5 连点紧急逃生安全阀。"
         }
       ]
     }
