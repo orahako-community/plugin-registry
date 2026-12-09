@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T14:52:08Z",
+  "updatedAt": "2026-12-09T15:07:49Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1818,6 +1818,40 @@
           "size": 24703,
           "publishedAt": "2026-12-09T14:52:08Z",
           "changelog": "首个正式版：进入应用强制细读 13 章 8,093 字《酸橙盒不挂科免责协议》，内置反超速滚屏回弹、最低细读倒计时、底部随机随堂抽考、多档触发与受苦战绩统计，以及 5 连点紧急逃生安全阀。"
+        }
+      ]
+    },
+    {
+      "id": "liugu.gravity-chaos",
+      "name": "物理重力散架",
+      "summary": "摇一摇手机或一键触发，当前页面的卡片、课表与成绩瞬间脱离排版受重力砸落堆叠；支持倾斜手机甩动卡片、手指拖拽抛投，点「扶我起来」一键弹性复原。",
+      "author": "liugu2023",
+      "trust": "verified",
+      "homepage": "https://github.com/liugu2023/orahako-gravity-chaos",
+      "categories": [
+        "redshitone"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "inject": [
+            "slots",
+            "router",
+            "storage",
+            "i18n",
+            "ui"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.gravity-chaos/1.0.0.zip",
+          "sha256": "a49bf1644228036929c76831260500f59dbb9d011043b7a329f1a51fd607a854",
+          "size": 9001,
+          "publishedAt": "2026-12-09T15:07:49Z",
+          "changelog": "首个正式版：摇一摇手机或一键触发，让页面卡片受 2D 重力砸落碰撞堆叠；支持倾斜手机改变重力方向、手指拖拽抛投卡片、月球/地球/早八木星三档重力与三档弹力，点「扶我起来」一键弹性复原。"
         }
       ]
     }
