@@ -86,17 +86,23 @@ function hasDeclaredDependencies(pkgDir) {
  * to an unpinned install when dependencies are declared without a lockfile.
  */
 export function resolveDependencyInstallPlan(repoDir, targetDir, label = "source") {
+  const pnpmArgs = [
+    "install",
+    "--frozen-lockfile",
+    "--ignore-scripts",
+    "--config.minimum-release-age-exclude=@orahako/*",
+  ]
   if (fs.existsSync(path.join(repoDir, "pnpm-lock.yaml"))) {
     return {
       cmd: "pnpm",
-      args: ["install", "--frozen-lockfile", "--ignore-scripts"],
+      args: pnpmArgs,
       cwd: repoDir,
     }
   }
   if (fs.existsSync(path.join(targetDir, "pnpm-lock.yaml"))) {
     return {
       cmd: "pnpm",
-      args: ["install", "--frozen-lockfile", "--ignore-scripts"],
+      args: pnpmArgs,
       cwd: targetDir,
     }
   }

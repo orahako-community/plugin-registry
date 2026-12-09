@@ -392,7 +392,12 @@ test("source-builder strips secrets from child env and requires frozen lockfiles
     fs.writeFileSync(path.join(pnpmLockDir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n")
     assert.deepEqual(resolveDependencyInstallPlan(pnpmLockDir, pnpmLockDir, "pnpm-locked"), {
       cmd: "pnpm",
-      args: ["install", "--frozen-lockfile", "--ignore-scripts"],
+      args: [
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--config.minimum-release-age-exclude=@orahako/*",
+      ],
       cwd: pnpmLockDir,
     })
 
