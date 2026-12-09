@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T15:09:27Z",
+  "updatedAt": "2026-12-09T15:52:49Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1829,6 +1829,27 @@
       ],
       "versions": [
         {
+          "version": "1.1.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "inject": [
+            "slots",
+            "router",
+            "storage",
+            "i18n",
+            "ui"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.eula-hell/1.1.0.zip",
+          "sha256": "9ec6f4bae3a48c00712bb6b9a1a7156c367148fe3bb3955fad9406635a3e523d",
+          "size": 28783,
+          "publishedAt": "2026-12-09T15:50:07Z",
+          "changelog": "1.1.0：新增多风格随机拼接引擎（16 章 4 大风格池、6 套随机标题与 5 套荒诞版本号，每次打开动态洗牌重编号并保证 8,000+ 字），随堂抽考改为只从本次实际拼出的章节动态出题，并新增与 liugu.gravity-chaos 的联动标记。"
+        },
+        {
           "version": "1.0.0",
           "apiVersion": 1,
           "minAppVersion": "0.15.0",
@@ -1862,6 +1883,27 @@
         "redshitone"
       ],
       "versions": [
+        {
+          "version": "1.1.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "inject": [
+            "slots",
+            "router",
+            "storage",
+            "i18n",
+            "ui"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.gravity-chaos/1.1.0.zip",
+          "sha256": "f2c10f431f044e96cb12dde28040bd0d48081a3491312b60120fd02d096a1128",
+          "size": 10481,
+          "publishedAt": "2026-12-09T15:52:49Z",
+          "changelog": "1.1.0：新增与 liugu.eula-hell 的联动彩蛋（协议弹窗打开时摇一摇可将当前可见协议正文随机切成最多 36 段词块并抖落满屏砸落堆叠、支持拖拽抛投和弹性复原），移动端自动隐藏右下角快捷按钮仅保留摇一摇触发，并优化底部控制条与物理地面避让底栏。"
+        },
         {
           "version": "1.0.0",
           "apiVersion": 1,
