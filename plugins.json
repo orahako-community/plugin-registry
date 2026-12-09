@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T15:52:49Z",
+  "updatedAt": "2026-12-09T16:09:46Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1924,6 +1924,38 @@
           "size": 9001,
           "publishedAt": "2026-12-09T15:07:49Z",
           "changelog": "首个正式版：摇一摇手机或一键触发，让页面卡片受 2D 重力砸落碰撞堆叠；支持倾斜手机改变重力方向、手指拖拽抛投卡片、月球/地球/早八木星三档重力与三档弹力，点「扶我起来」一键弹性复原。"
+        }
+      ]
+    },
+    {
+      "id": "community.random-lag",
+      "name": "随机卡顿",
+      "summary": "检测到进入任何新功能或切换页面时，随机冻结界面并屏蔽交互 1~3 秒，体验原汁原味的丝滑卡顿。",
+      "author": "CregChain",
+      "trust": "verified",
+      "homepage": "https://github.com/CregChain/CregChain-orahako-random-stuck",
+      "categories": [
+        "redshitone"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "inject": [
+            "slots",
+            "router",
+            "navigation"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.random-lag/1.0.0.zip",
+          "sha256": "8504bfe843465d31e90b35ec5978704dd32b2aa48f1f12aa48dac046c74a1475",
+          "size": 2329,
+          "publishedAt": "2026-12-09T16:09:46Z",
+          "changelog": "首个正式版：检测到切换进入任意新功能或页面时，随机冻结界面并屏蔽交互 1~3 秒，结束后立即切入目标页面，不占 CPU、无 ANR 风险。"
         }
       ]
     }
