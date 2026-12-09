@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T12:58:02Z",
+  "updatedAt": "2026-12-09T13:45:03Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1395,6 +1395,36 @@
         "entertainment"
       ],
       "versions": [
+        {
+          "version": "1.1.1",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0-canary.20",
+          "hosts": [
+            "jukebox.yuna.welain.com"
+          ],
+          "customHosts": true,
+          "inject": [
+            "ui",
+            "slots",
+            "settings",
+            "router",
+            "i18n",
+            "storage",
+            "http"
+          ],
+          "requires": {
+            "orahako.shell": "^1.0.0"
+          },
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.1.1.zip",
+          "sha256": "829bf5d0fe627a588c199d34b2181a21248232a855c84443d91708b5df04fd91",
+          "size": 94551,
+          "publishedAt": "2026-12-09T13:45:03Z",
+          "changelog": "Yuzu Jukebox 1.1.1：接入 Android 原生媒体通知与后台播放会话（支持系统级播放/暂停、切歌与进度跳转，不支持时自动回退 Web Audio）；进入房间默认不自动跟随播放；新增自定义服务器地址记忆与管理，自动记住非默认服务器地址并支持快速切换与删除。"
+        },
         {
           "version": "1.1.0",
           "apiVersion": 1,
