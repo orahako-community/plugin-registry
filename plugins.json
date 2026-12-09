@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T15:07:49Z",
+  "updatedAt": "2026-12-09T15:09:27Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1395,6 +1395,36 @@
         "entertainment"
       ],
       "versions": [
+        {
+          "version": "1.1.2",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0-canary.20",
+          "hosts": [
+            "jukebox.yuna.welain.com"
+          ],
+          "customHosts": true,
+          "inject": [
+            "ui",
+            "slots",
+            "settings",
+            "router",
+            "i18n",
+            "storage",
+            "http"
+          ],
+          "requires": {
+            "orahako.shell": "^1.0.0"
+          },
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.1.2.zip",
+          "sha256": "141937279f2e778420923697bcfee1da82ef8675c9f9148b6890a5d9010c74b6",
+          "size": 95099,
+          "publishedAt": "2026-12-09T15:09:27Z",
+          "changelog": "Yuzu Jukebox 1.1.2：移除网页端不兼容的 @orahako/sdk@0.3.7 顶层值导入改用本地位置估算，修复网页端加载报错；重构桌面端底栏占位策略，将侧栏与主内容区高度严格收束在底栏上方并在主区内独立滚动，彻底避免内容与侧栏底部被遮挡；接入 MediaMetadata extras.lyricInfo 向支持的 Android 系统/桥接模块同步逐行与翻译歌词。"
+        },
         {
           "version": "1.1.1",
           "apiVersion": 1,
