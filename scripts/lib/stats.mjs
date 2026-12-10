@@ -36,16 +36,16 @@ export function buildAnalyticsQueries({
   const today = todayUtcDay(now)
   const yesterday = yesterdayUtcDay(now)
 
-  // blob1 = pluginId, blob3 = YYYY-MM-DD UTC day bucket, blob4 = daily salted client hash
+  // blob1 = pluginId, blob3 = YYYY-MM-DD UTC day bucket, blob4 = daily salted SHA-256(day|salt|ip|ua)
   const query7d = `
-    SELECT blob1 AS plugin_id, COUNT(DISTINCT concat(blob3, ':', blob4)) AS downloads
+    SELECT blob1 AS plugin_id, COUNT(DISTINCT blob4) AS downloads
     FROM ${dataset}
     WHERE timestamp >= NOW() - INTERVAL '7' DAY
     GROUP BY plugin_id
   `.trim()
 
   const query30d = `
-    SELECT blob1 AS plugin_id, COUNT(DISTINCT concat(blob3, ':', blob4)) AS downloads
+    SELECT blob1 AS plugin_id, COUNT(DISTINCT blob4) AS downloads
     FROM ${dataset}
     WHERE timestamp >= NOW() - INTERVAL '30' DAY
     GROUP BY plugin_id
@@ -56,14 +56,14 @@ export function buildAnalyticsQueries({
   let queryCompletedDelta = null
   if (!lastCompletedDay) {
     queryCompletedDelta = `
-      SELECT blob1 AS plugin_id, COUNT(DISTINCT concat(blob3, ':', blob4)) AS downloads
+      SELECT blob1 AS plugin_id, COUNT(DISTINCT blob4) AS downloads
       FROM ${dataset}
       WHERE blob3 < '${today}'
       GROUP BY plugin_id
     `.trim()
   } else if (ISO_DAY_PATTERN.test(lastCompletedDay) && lastCompletedDay < yesterday) {
     queryCompletedDelta = `
-      SELECT blob1 AS plugin_id, COUNT(DISTINCT concat(blob3, ':', blob4)) AS downloads
+      SELECT blob1 AS plugin_id, COUNT(DISTINCT blob4) AS downloads
       FROM ${dataset}
       WHERE blob3 > '${lastCompletedDay}' AND blob3 < '${today}'
       GROUP BY plugin_id
