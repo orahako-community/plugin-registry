@@ -1,0 +1,36 @@
+{
+  "id": "community.appearance-library",
+  "name": "皮肤管理",
+  "summary": "在「我的」按插件集中管理已下载的外观，直接切换同一个插件提供的皮肤和外壳。",
+  "author": "QS-Ling",
+  "homepage": "https://github.com/QS-Ling/orahako-official-plugins/tree/9fbd14195a3fdd720e58cac878a6286e35396633/plugins/appearance-library",
+  "categories": [
+    "appearance"
+  ],
+  "repository": "QS-Ling/orahako-official-plugins",
+  "sourcePath": "plugins/appearance-library",
+  "trust": "unreviewed",
+  "versions": [
+    {
+      "version": "1.2.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0-canary.24",
+      "inject": [
+        "ui",
+        "i18n",
+        "pluginManager",
+        "packageRuntime"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.appearance-library/1.2.0.zip",
+      "sha256": "fc07e569cdf9e02a6f641d769ba230ee47b9b938914869797dacfd63365dc62c",
+      "size": 6796,
+      "publishedAt": "2026-12-10T05:24:26Z",
+      "changelog": "首次收录。按插件集中切换皮肤和外壳，支持恢复默认及管理已安装的外观包。",
+      "sourceRef": "9fbd14195a3fdd720e58cac878a6286e35396633"
+    }
+  ]
+}
