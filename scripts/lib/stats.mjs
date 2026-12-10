@@ -25,7 +25,11 @@ export function todayUtcDay(now = new Date()) {
 /**
  * Build Analytics Engine SQL queries for 7d, 30d, and newly completed UTC days.
  */
-export function buildAnalyticsQueries({ dataset = "plugin_downloads", lastCompletedDay, now = new Date() }) {
+export function buildAnalyticsQueries({
+  dataset = "orahako_plugin_downloads",
+  lastCompletedDay,
+  now = new Date(),
+}) {
   if (!DATASET_NAME_PATTERN.test(dataset)) {
     throw new Error(`Invalid Analytics Engine dataset name: ${dataset}`)
   }

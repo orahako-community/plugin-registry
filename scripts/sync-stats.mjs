@@ -52,7 +52,7 @@ async function main() {
   const apiToken = process.env.CF_API_TOKEN?.trim()
   const registryToken = process.env.REGISTRY_TOKEN?.trim()
   const statsUrl = process.env.REGISTRY_STATS_URL?.trim() || DEFAULT_STATS_URL
-  const dataset = process.env.CF_ANALYTICS_DATASET?.trim() || "plugin_downloads"
+  const dataset = process.env.CF_ANALYTICS_DATASET?.trim() || "orahako_plugin_downloads"
 
   if (!accountId) throw new Error("CF_ACCOUNT_ID is required")
   if (!apiToken) throw new Error("CF_API_TOKEN is required")
