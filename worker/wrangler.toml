@@ -1,0 +1,15 @@
+name = "orahako-plugin-cdn"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "orahako-cdn.uwen.me/plugins/*", zone_name = "uwen.me" }
+]
+
+[[r2_buckets]]
+binding = "PLUGINS_BUCKET"
+bucket_name = "orahako-plugins"
+
+[[analytics_engine_datasets]]
+binding = "PLUGIN_DOWNLOADS"
+dataset = "plugin_downloads"

@@ -13,6 +13,7 @@
     "test": "node --test test/*.test.mjs",
     "generate": "node scripts/generate.mjs",
     "sync:index": "node scripts/sync-index.mjs",
+    "sync:stats": "node scripts/sync-stats.mjs",
     "ingest": "node scripts/ingest.mjs",
     "ingest:source": "node scripts/ingest-source.mjs",
     "prepare:artifacts": "node scripts/prepare-artifacts.mjs",
