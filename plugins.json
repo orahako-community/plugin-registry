@@ -8,6 +8,7 @@
       "summary": "罗德岛终端视觉体系：石墨画布、2px 墨边、零圆角、硬偏移阴影、工程网格与青色信号。",
       "author": "heshuoshuo0512",
       "trust": "verified",
+      "repository": "heshuoshuo0512/hss-orahako-plugins",
       "homepage": "https://github.com/heshuoshuo0512/hss-orahako-plugins/tree/main/plugins/theme-arknights",
       "categories": [
         "theme"
@@ -71,6 +72,7 @@
       "summary": "102 编辑海报、明日方舟工程终端、红魔馆典雅档案与红魔馆 2.0 哥特礼堂；遵循 YUNA 移动端规范，均支持浅色、深色与跟随系统。",
       "author": "QS-Ling",
       "trust": "verified",
+      "repository": "QS-Ling/orahako-plugins",
       "homepage": "https://github.com/QS-Ling/orahako-plugins/tree/main/plugins/theme-yuna",
       "categories": [
         "theme"
@@ -170,6 +172,7 @@
       "summary": "热榜、帖子、消息与个人账户。",
       "author": "Youwenqwq",
       "trust": "verified",
+      "repository": "Youwenqwq/orahako-plugins",
       "homepage": "https://github.com/Youwenqwq/orahako-plugins/tree/main/plugins/skbird",
       "categories": [
         "toybox"
@@ -500,6 +503,7 @@
       "summary": "经典 Windows 98 风格多窗口 Web 桌面环境，支持自由拖拽、八向缩放、平铺与层叠、开始菜单、任务栏、内置资源管理器与显示属性（壁纸与配色方案）。",
       "author": "Youwenqwq",
       "trust": "verified",
+      "repository": "Youwenqwq/orahako-plugins",
       "homepage": "https://github.com/Youwenqwq/orahako-plugins/tree/main/plugins/shell-win98",
       "categories": [
         "appearance"
@@ -706,6 +710,7 @@
       "summary": "仅限东区：个人 Token 直连查询东区 A01–A20 充电桩空闲端口，支持常用收藏、本地端口备注与完整 Token 获取引导。",
       "author": "QS-Ling",
       "trust": "verified",
+      "repository": "QS-Ling/orahako-plugins",
       "homepage": "https://github.com/QS-Ling/orahako-plugins/tree/main/plugins/campus-charge",
       "categories": [
         "campus"
@@ -783,6 +788,7 @@
       "summary": "Material 3 Expressive 主题、界面、弹簧动效与交互实验室。原生震动和壁纸取色在支持的宿主上可用。",
       "author": "oaminoac",
       "trust": "verified",
+      "repository": "oaminoac/orahako-material-expressive",
       "homepage": "https://github.com/oaminoac/orahako-material-expressive",
       "categories": [
         "theme",
@@ -847,6 +853,7 @@
       "summary": "燕山大学图书馆共享空间座位预约（平面图与列表双视图）、研讨间预约、我的预约管理（暂离/续座/签离/取消）、信用记录与首页总览卡片。",
       "author": "Youwenqwq",
       "trust": "verified",
+      "repository": "Youwenqwq/orahako-plugins",
       "homepage": "https://github.com/Youwenqwq/orahako-plugins/tree/main/plugins/ysu-library-seat",
       "categories": [
         "campus"
@@ -1101,6 +1108,7 @@
       "summary": "燕山大学宿舍空调智能水电表余额、用电趋势与充值记录查询",
       "author": "Youwenqwq",
       "trust": "verified",
+      "repository": "Youwenqwq/orahako-plugins",
       "homepage": "https://github.com/Youwenqwq/orahako-plugins/tree/main/plugins/ysu-meter",
       "categories": [
         "campus"
@@ -1184,6 +1192,7 @@
       "summary": "校园一卡通余额、卡片状态查询与总览摘要卡片",
       "author": "kindness314",
       "trust": "verified",
+      "repository": "kindness314/HYS_kindness",
       "homepage": "https://github.com/kindness314/HYS_kindness",
       "categories": [
         "campus"
@@ -1298,6 +1307,7 @@
       "summary": "查询燕山大学已缴及待缴费用，打开应用时提醒未缴金额。",
       "author": "kindness314",
       "trust": "verified",
+      "repository": "kindness314/HYS_kindness",
       "homepage": "https://github.com/kindness314/HYS_kindness",
       "categories": [
         "campus"
@@ -1390,6 +1400,7 @@
       "summary": "连接 Yuzu Jukebox 多人协同点歌房：在 Orahako 中实时展示播放进度与歌词、点歌切歌控制、总览状态卡片，以及支持时钟对齐与全局浮条的同步听歌。",
       "author": "Benincasamatch",
       "trust": "verified",
+      "repository": "Benincasamatch/orahako-yuzu-jukebox",
       "homepage": "https://github.com/Benincasamatch/orahako-yuzu-jukebox",
       "categories": [
         "toybox"
@@ -1551,6 +1562,7 @@
       "summary": "五栏校园界面，接入酸橙盒课表、日程通知和现代文学好句。",
       "author": "kindness314",
       "trust": "verified",
+      "repository": "kindness314/HYS_kindness",
       "homepage": "https://github.com/kindness314/HYS_kindness/tree/release/campus-1.0.0/plugins/campus-shell",
       "categories": [
         "shell"
@@ -1591,6 +1603,7 @@
       "summary": "每次打开页面前，随机展示 10–90 秒的加载界面。",
       "author": "kindness314",
       "trust": "verified",
+      "repository": "kindness314/HYS_kindness",
       "homepage": "https://github.com/kindness314/HYS_kindness/tree/release/campus-1.0.0/plugins/campus-sleep",
       "categories": [
         "redshitone"
@@ -1623,6 +1636,7 @@
       "summary": "可自由编排的多色高饱和新粗野主义独立壳层（Shell）：内置三套空间排布骨架、四套粗野流派、四套多色波普撞色印版与全域机械震动触感引擎。",
       "author": "heshuoshuo0512",
       "trust": "verified",
+      "repository": "heshuoshuo0512/hss-orahako-plugins",
       "homepage": "https://github.com/heshuoshuo0512/hss-orahako-plugins/tree/main/plugins/shell-neobrutalism",
       "categories": [
         "appearance"
@@ -1659,6 +1673,7 @@
       "summary": "主题与外壳一体的 MIUIX 插件：提供 HyperOS (MIUIX) 外壳与多预设独立主题，支持在默认外壳与 HyperOS 外壳中应用主题色、壁纸莫奈取色、材质、导航与动效。",
       "author": "Benincasamatch",
       "trust": "verified",
+      "repository": "Benincasamatch/orahako-theme-miuix",
       "homepage": "https://github.com/Benincasamatch/orahako-theme-miuix",
       "categories": [
         "appearance"
@@ -1750,6 +1765,7 @@
       "summary": "启动时播放 5 秒开屏视频背景动画，叠加经典摇一摇提示动画；5 秒内摇一摇（灵敏度 3°）或点击屏幕即随机打开指定网页，无操作则正常进入应用。",
       "author": "CregChain",
       "trust": "verified",
+      "repository": "CregChain/orahako-shake-splash",
       "homepage": "https://github.com/CregChain/orahako-shake-splash",
       "categories": [
         "redshitone"
@@ -1800,6 +1816,7 @@
       "summary": "燕山大学东西校区通勤班车实时时刻表、站点预计到站与下班车倒计时",
       "author": "liugu2023",
       "trust": "verified",
+      "repository": "liugu2023/ysu-bus",
       "homepage": "https://github.com/liugu2023/ysu-bus",
       "categories": [
         "campus"
@@ -1839,6 +1856,7 @@
       "summary": "联动燕大缴费平台真实学费与个人课表，实时计算每节课价值、上课每秒回本进度与翘课损失账单",
       "author": "liugu2023",
       "trust": "verified",
+      "repository": "liugu2023/ysu-tuition-payback",
       "homepage": "https://github.com/liugu2023/ysu-tuition-payback",
       "categories": [
         "toybox",
@@ -1879,6 +1897,7 @@
       "summary": "进入应用强制细读 8000 字《酸橙盒不挂科免责协议》：滚太快强制打回重读，滑到底还得通过离谱随堂抽考才能点同意。",
       "author": "liugu2023",
       "trust": "verified",
+      "repository": "liugu2023/orahako-eula-hell",
       "homepage": "https://github.com/liugu2023/orahako-eula-hell",
       "categories": [
         "redshitone"
@@ -1934,6 +1953,7 @@
       "summary": "摇一摇手机或一键触发，当前页面的卡片、课表与成绩瞬间脱离排版受重力砸落堆叠；支持倾斜手机甩动卡片、手指拖拽抛投，点「扶我起来」一键弹性复原。",
       "author": "liugu2023",
       "trust": "verified",
+      "repository": "liugu2023/orahako-gravity-chaos",
       "homepage": "https://github.com/liugu2023/orahako-gravity-chaos",
       "categories": [
         "redshitone"
@@ -1989,6 +2009,7 @@
       "summary": "检测到进入任何新功能或切换页面时，随机冻结界面并屏蔽交互 1~3 秒，体验原汁原味的丝滑卡顿。",
       "author": "CregChain",
       "trust": "verified",
+      "repository": "CregChain/CregChain-orahako-random-stuck",
       "homepage": "https://github.com/CregChain/CregChain-orahako-random-stuck",
       "categories": [
         "redshitone"
@@ -2021,6 +2042,7 @@
       "summary": "在「我的」按插件集中管理已下载的外观，直接切换同一个插件提供的皮肤和外壳。",
       "author": "QS-Ling",
       "trust": "verified",
+      "repository": "QS-Ling/orahako-plugins",
       "homepage": "https://github.com/QS-Ling/orahako-plugins/tree/main/plugins/appearance-library",
       "categories": [
         "appearance"
