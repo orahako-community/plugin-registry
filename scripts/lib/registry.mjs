@@ -306,6 +306,7 @@ export function validatePluginMetadata(raw, fileName, issues) {
     author: raw.author,
     trust,
     ...(withdrawn !== undefined ? { withdrawn } : {}),
+    repository: raw.repository,
     ...(raw.homepage !== undefined ? { homepage: raw.homepage } : {}),
     ...(raw.icon !== undefined ? { icon: raw.icon } : {}),
     categories: [...raw.categories],

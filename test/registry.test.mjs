@@ -239,6 +239,7 @@ test("buildIndex builds current repository plugins cleanly with verified trust a
   for (const plugin of index.plugins) {
     assert.equal(plugin.trust, "verified")
     assert.equal("withdrawn" in plugin, false)
+    assert.match(plugin.repository, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/)
     const earliest = plugin.versions.reduce(
       (min, release) => (release.publishedAt < min ? release.publishedAt : min),
       plugin.versions[0].publishedAt

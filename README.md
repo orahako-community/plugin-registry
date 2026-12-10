@@ -52,10 +52,10 @@ All plugins target **API v1** with SemVer releases starting at **1.0.0**.
 ## Plugin metadata
 
 Every `plugins/<id>.json` contains public display data, release entries, and
-registry-internal provenance (`repository`, `sourcePath`, `sourceRef`).
-The generator strips internal fields from the public index while keeping `trust`
-(`"verified"` or `"unreviewed"`, defaulting to `"verified"`) and optional
-`withdrawn` metadata.
+registry-internal provenance (`sourcePath`, `sourceRef`).
+The generator strips internal fields from the public index while keeping
+`repository`, `trust` (`"verified"` or `"unreviewed"`, defaulting to `"verified"`),
+and optional `withdrawn` metadata.
 
 Trust & provenance rules:
 - `trust` is either `"verified"` (default for reviewed registry entries) or
@@ -77,6 +77,7 @@ Public plugin fields:
 | `name`, `summary`, `author` | Non-empty marketplace display strings |
 | `trust` | `"verified"` or `"unreviewed"` (default `"verified"`) |
 | `withdrawn` | Optional soft-withdrawal `{ reason, replacedBy? }` |
+| `repository` | GitHub `owner/repo` slug for source code and issue reporting |
 | `homepage` | Absolute HTTPS URL |
 | `icon` | Optional safe package-relative path |
 | `categories` | Non-empty string array |

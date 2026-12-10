@@ -1,6 +1,7 @@
 import semver from "semver"
 import {
   FORM_FACTORS,
+  GITHUB_REPO_PATTERN,
   PLATFORMS,
   PLUGIN_API_VERSION,
   PLUGIN_ID_PATTERN,
@@ -31,6 +32,7 @@ const PLUGIN_FIELDS = new Set([
   "author",
   "trust",
   "withdrawn",
+  "repository",
   "homepage",
   "icon",
   "categories",
@@ -59,7 +61,7 @@ const BUNDLE_FIELDS = new Set(["id", "name", "schoolId", "pluginIds"])
 /**
  * Validate a marketplace index against schemaVersion 1 of the public contract.
  *
- * Internal registry fields (`repository`, `sourcePath`) are
+ * Internal registry fields (`sourcePath`, `sourceRef`) are
  * rejected because the published index must only contain display and release
  * data understood by the client.
  */
@@ -125,6 +127,12 @@ function validatePlugin(plugin, where, ids, issues) {
   }
   if (plugin.withdrawn !== undefined) {
     validateWithdrawn(plugin.withdrawn, plugin.id, label, issues)
+  }
+  if (
+    plugin.repository !== undefined &&
+    (!isNonEmptyString(plugin.repository) || !GITHUB_REPO_PATTERN.test(plugin.repository))
+  ) {
+    issues.push(`${label}: repository must be a GitHub "owner/repo" slug`)
   }
   if (plugin.homepage !== undefined && !isHttpsUrl(plugin.homepage)) {
     issues.push(`${label}: homepage must be an absolute https URL`)
