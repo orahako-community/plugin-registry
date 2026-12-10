@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T06:17:11Z",
+  "updatedAt": "2026-12-10T11:36:32Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1406,6 +1406,36 @@
         "toybox"
       ],
       "versions": [
+        {
+          "version": "1.2.1",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0-canary.20",
+          "hosts": [
+            "jukebox.yuna.welain.com"
+          ],
+          "customHosts": true,
+          "inject": [
+            "ui",
+            "slots",
+            "settings",
+            "router",
+            "i18n",
+            "storage",
+            "http"
+          ],
+          "requires": {
+            "orahako.shell": "^1.0.0"
+          },
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.2.1.zip",
+          "sha256": "37d2a04cd7e1978492f8e3bd84671dc70d842793e66fd15ca8054baa99032216",
+          "size": 102857,
+          "publishedAt": "2026-12-10T11:36:32Z",
+          "changelog": "修复首页“最近播放”整栏消失。登录或重连认证完成后加载个人点播历史，切歌后刷新，空历史显示提示，请求失败可重试。桌面播放器底栏提供高度变量供宿主或主题预留空间。"
+        },
         {
           "version": "1.2.0",
           "apiVersion": 1,
