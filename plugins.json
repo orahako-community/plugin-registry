@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T16:09:46Z",
+  "updatedAt": "2026-12-10T06:17:11Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -1392,9 +1392,39 @@
       "trust": "verified",
       "homepage": "https://github.com/Benincasamatch/orahako-yuzu-jukebox",
       "categories": [
-        "entertainment"
+        "toybox"
       ],
       "versions": [
+        {
+          "version": "1.2.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0-canary.20",
+          "hosts": [
+            "jukebox.yuna.welain.com"
+          ],
+          "customHosts": true,
+          "inject": [
+            "ui",
+            "slots",
+            "settings",
+            "router",
+            "i18n",
+            "storage",
+            "http"
+          ],
+          "requires": {
+            "orahako.shell": "^1.0.0"
+          },
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.2.0.zip",
+          "sha256": "5d530c4ab2f895383c5bd3b0db72de3bf0d507fb5c27409edb1270c4eb387e36",
+          "size": 102559,
+          "publishedAt": "2026-12-10T06:17:11Z",
+          "changelog": "Yuzu Jukebox 1.2.0：增强 Android 原生播放同步、完播兜底恢复、EWMA 时钟同步与 ±2000ms 本地播放校准偏移，禁用锁屏全局 seek 并补充歌词防抖重试；全面重构移动端与桌面端播放器/首页/曲库/队列 UI，新增 2D 可拖拽磁吸悬浮球与多艺人点击跳转，并将插件分类调整为 toybox。"
+        },
         {
           "version": "1.1.2",
           "apiVersion": 1,
@@ -1634,6 +1664,32 @@
         "appearance"
       ],
       "versions": [
+        {
+          "version": "1.3.1",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "inject": [
+            "ui",
+            "slots",
+            "router",
+            "navigation",
+            "i18n",
+            "storage"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "formFactors": [
+            "desktop",
+            "mobile"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.shell.miuix/1.3.1.zip",
+          "sha256": "7d74b3ceb1fb8823d859595b86f6715a95a16835614f41638897f44bb3387995",
+          "size": 107635,
+          "publishedAt": "2026-12-10T06:16:51Z",
+          "changelog": "HyperOS (MIUIX) 1.3.1：新增桌面端侧栏样式切换（悬浮 / 贴边停靠）、基础圆角调节（10–24px）、背景氛围光晕开关与滑块样式切换（胶囊 / 线性）；优化视觉 Token、强调色渐变、浮层阴影、动效曲线与数字等宽排版，完善原生组件皮肤与外壳 Chrome 样式。"
+        },
         {
           "version": "1.1.0",
           "apiVersion": 1,
@@ -1956,6 +2012,39 @@
           "size": 2329,
           "publishedAt": "2026-12-09T16:09:46Z",
           "changelog": "首个正式版：检测到切换进入任意新功能或页面时，随机冻结界面并屏蔽交互 1~3 秒，结束后立即切入目标页面，不占 CPU、无 ANR 风险。"
+        }
+      ]
+    },
+    {
+      "id": "community.appearance-library",
+      "name": "皮肤管理",
+      "summary": "在「我的」按插件集中管理已下载的外观，直接切换同一个插件提供的皮肤和外壳。",
+      "author": "QS-Ling",
+      "trust": "verified",
+      "homepage": "https://github.com/QS-Ling/orahako-plugins/tree/main/plugins/appearance-library",
+      "categories": [
+        "appearance"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0-canary.24",
+          "inject": [
+            "ui",
+            "i18n",
+            "pluginManager",
+            "packageRuntime"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.appearance-library/1.0.0.zip",
+          "sha256": "6e9494d4477fcaeb5a80b31fa20579d63754f4d263b9ede4c92471fcbe8113cb",
+          "size": 6750,
+          "publishedAt": "2026-12-10T06:16:26Z",
+          "changelog": "首次收录。按插件集中切换皮肤和外壳，支持恢复默认及管理已安装的外观包。"
         }
       ]
     }
