@@ -66,6 +66,20 @@ async function recordDownload(env, request, parsed, now = new Date()) {
   })
 }
 
+export function parseObjectKey(pathname) {
+  let decoded
+  try {
+    decoded = decodeURIComponent(pathname)
+  } catch {
+    return null
+  }
+  const key = decoded.replace(/^\/+/, "")
+  if (!key || key.endsWith("/") || key.split("/").some((segment) => segment === "" || segment === "." || segment === "..")) {
+    return null
+  }
+  return key
+}
+
 export async function handleRequest(request, env, ctx, now = new Date()) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS })
@@ -78,8 +92,9 @@ export async function handleRequest(request, env, ctx, now = new Date()) {
   }
 
   const url = new URL(request.url)
-  const parsed = parsePluginZipPath(url.pathname)
-  if (!parsed) {
+  const parsedPlugin = parsePluginZipPath(url.pathname)
+  const objectKey = parsedPlugin ? parsedPlugin.objectKey : parseObjectKey(url.pathname)
+  if (!objectKey) {
     return new Response("Not Found", { status: 404, headers: CORS_HEADERS })
   }
 
@@ -89,9 +104,10 @@ export async function handleRequest(request, env, ctx, now = new Date()) {
 
   const object =
     request.method === "HEAD"
-      ? await env.PLUGINS_BUCKET.head(parsed.objectKey)
-      : await env.PLUGINS_BUCKET.get(parsed.objectKey, {
+      ? await env.PLUGINS_BUCKET.head(objectKey)
+      : await env.PLUGINS_BUCKET.get(objectKey, {
           onlyIf: request.headers,
+          range: request.headers,
         })
 
   if (!object) {
@@ -99,22 +115,48 @@ export async function handleRequest(request, env, ctx, now = new Date()) {
   }
 
   const headers = new Headers(CORS_HEADERS)
-  headers.set("Content-Type", object.httpMetadata?.contentType || "application/zip")
-  headers.set("Cache-Control", "public, max-age=31536000, immutable")
+  if (typeof object.writeHttpMetadata === "function") {
+    object.writeHttpMetadata(headers)
+  }
+  if (!headers.has("Content-Type")) {
+    headers.set(
+      "Content-Type",
+      object.httpMetadata?.contentType ||
+        (parsedPlugin ? "application/zip" : "application/octet-stream")
+    )
+  }
+  if (parsedPlugin) {
+    headers.set("Cache-Control", "public, max-age=31536000, immutable")
+  } else if (!headers.has("Cache-Control")) {
+    headers.set("Cache-Control", "public, max-age=3600")
+  }
   if (object.httpEtag) {
     headers.set("ETag", object.httpEtag)
   }
-  if (typeof object.size === "number") {
+  const rangeHeader = request.headers.get("Range")
+  const r2Range =
+    rangeHeader && object.range && typeof object.range.offset === "number" && typeof object.range.length === "number"
+      ? object.range
+      : null
+
+  if (r2Range && typeof object.size === "number") {
+    headers.set(
+      "Content-Range",
+      `bytes ${r2Range.offset}-${r2Range.offset + r2Range.length - 1}/${object.size}`
+    )
+    headers.set("Content-Length", String(r2Range.length))
+  } else if (typeof object.size === "number") {
     headers.set("Content-Length", String(object.size))
   }
+  headers.set("Accept-Ranges", "bytes")
 
   // R2 returns an object without `body` when `onlyIf` fails (e.g. matching If-None-Match).
   if (request.method === "GET" && !("body" in object)) {
     return new Response(null, { status: 304, headers })
   }
 
-  if (request.method === "GET" && !isContinuationRangeRequest(request)) {
-    const task = recordDownload(env, request, parsed, now).catch((err) => {
+  if (parsedPlugin && request.method === "GET" && !isContinuationRangeRequest(request)) {
+    const task = recordDownload(env, request, parsedPlugin, now).catch((err) => {
       console.error("[orahako-plugin-cdn] telemetry error:", err)
     })
     if (ctx && typeof ctx.waitUntil === "function") {
@@ -125,7 +167,7 @@ export async function handleRequest(request, env, ctx, now = new Date()) {
   }
 
   return new Response(request.method === "HEAD" ? null : object.body, {
-    status: 200,
+    status: r2Range ? 206 : 200,
     headers,
   })
 }

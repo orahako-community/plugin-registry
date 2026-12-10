@@ -58,10 +58,18 @@ test("worker serves R2 archive and records Analytics Engine datapoint only on GE
     HASH_SALT: "test-salt",
     PLUGINS_BUCKET: {
       async head(key) {
-        if (key !== "plugins/community.demo/1.0.0.zip") return null
+        if (key !== "plugins/community.demo/1.0.0.zip" && key !== "releases/orahako.apk") return null
         return { size: fakeZip.byteLength, httpEtag: '"etag-1"' }
       },
       async get(key, options) {
+        if (key === "releases/orahako.apk") {
+          return {
+            body: fakeZip,
+            size: fakeZip.byteLength,
+            httpEtag: '"etag-apk"',
+            httpMetadata: { contentType: "application/vnd.android.package-archive" },
+          }
+        }
         if (key !== "plugins/community.demo/1.0.0.zip") return null
         if (options?.onlyIf?.get("If-None-Match") === '"etag-1"') {
           return { size: fakeZip.byteLength, httpEtag: '"etag-1"' }
@@ -141,6 +149,17 @@ test("worker serves R2 archive and records Analytics Engine datapoint only on GE
     fixedNow
   )
   assert.equal(rangeRes.status, 200)
+  assert.equal(points.length, 1)
+
+  // Non-plugin R2 assets (e.g. APK/OTA releases) pass through without recording plugin telemetry.
+  const apkRes = await handleRequest(
+    new Request("https://orahako-cdn.uwen.me/releases/orahako.apk"),
+    env,
+    ctx,
+    fixedNow
+  )
+  assert.equal(apkRes.status, 200)
+  assert.equal(apkRes.headers.get("content-type"), "application/vnd.android.package-archive")
   assert.equal(points.length, 1)
 
   // 404 -> does not record

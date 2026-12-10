@@ -3,12 +3,12 @@ main = "src/index.mjs"
 compatibility_date = "2026-12-01"
 
 routes = [
-  { pattern = "orahako-cdn.uwen.me/plugins/*", zone_name = "uwen.me" }
+  { pattern = "orahako-cdn.uwen.me", custom_domain = true }
 ]
 
 [[r2_buckets]]
 binding = "PLUGINS_BUCKET"
-bucket_name = "orahako-plugins"
+bucket_name = "orahako"
 
 [[analytics_engine_datasets]]
 binding = "PLUGIN_DOWNLOADS"
