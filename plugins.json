@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T11:36:32Z",
+  "updatedAt": "2026-12-10T15:09:55Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2097,6 +2097,41 @@
           "size": 6750,
           "publishedAt": "2026-12-10T06:16:26Z",
           "changelog": "首次收录。按插件集中切换皮肤和外壳，支持恢复默认及管理已安装的外观包。"
+        }
+      ]
+    },
+    {
+      "id": "community.market-survey-map",
+      "name": "Market Survey Map",
+      "summary": "在插件市场的测绘图谱中查看插件分类、安装状态、依赖与组合包连线。",
+      "author": "Benincasamatch",
+      "trust": "verified",
+      "repository": "Benincasamatch/orahako-market-survey-map",
+      "homepage": "https://github.com/Benincasamatch/orahako-market-survey-map",
+      "categories": [
+        "general"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0-canary.25",
+          "inject": [
+            "slots",
+            "storage"
+          ],
+          "platforms": [
+            "web",
+            "android"
+          ],
+          "formFactors": [
+            "desktop"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.market-survey-map/1.0.0.zip",
+          "sha256": "4114560cf5b5fecea9c0c67cb6cc001c9091d3a9c11d23cef7460f4af172e29f",
+          "size": 15137,
+          "publishedAt": "2026-12-10T15:09:55Z",
+          "changelog": "首次发布桌面端测绘图谱：展示分类、依赖、安装状态及组合包连线。"
         }
       ]
     }
