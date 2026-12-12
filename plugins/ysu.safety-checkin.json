@@ -1,0 +1,40 @@
+{
+  "id": "ysu.safety-checkin",
+  "name": "安全打卡",
+  "summary": "燕山大学网格每日安全打卡，支持固定坐标保存、现场拍照上传与当日打卡状态查看",
+  "author": "Youwenqwq",
+  "homepage": "https://github.com/Youwenqwq/orahako-plugins",
+  "categories": [
+    "campus"
+  ],
+  "repository": "Youwenqwq/orahako-plugins",
+  "sourcePath": "plugins/ysu-safety-checkin",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "wx.ysu.edu.cn"
+      ],
+      "inject": [
+        "ui",
+        "slots",
+        "router",
+        "i18n",
+        "storage",
+        "http"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.safety-checkin/1.0.0.zip",
+      "sha256": "57de04597e9ed84eec0da5883694b2982fef3d23103d9eb5467c4b9d7eba1f3d",
+      "size": 20160,
+      "publishedAt": "2026-12-12T09:43:25Z",
+      "sourceRef": "ysu.safety-checkin@1.0.0"
+    }
+  ]
+}
