@@ -99,15 +99,9 @@ function main() {
         continue
       }
       for (const field of IMMUTABLE_RELEASE_FIELDS) {
-        const baseValue =
-          field === "platforms" &&
-          stableEqual(baseRelease[field], ["web", "android"]) &&
-          stableEqual(headRelease[field], ["*"])
-            ? ["*"]
-            : baseRelease[field]
-        if (!stableEqual(baseValue, headRelease[field])) {
+        if (!stableEqual(baseRelease[field], headRelease[field])) {
           failures.push(
-            `Published release ${label} mutated immutable field "${field}" (${JSON.stringify(baseValue)} -> ${JSON.stringify(headRelease[field])})`
+            `Published release ${label} mutated immutable field "${field}" (${JSON.stringify(baseRelease[field])} -> ${JSON.stringify(headRelease[field])})`
           )
         }
       }
