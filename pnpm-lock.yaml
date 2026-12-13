@@ -174,20 +174,17 @@ importers:
         version: 7.8.6
     devDependencies:
       '@orahako/cli':
-        specifier: 0.3.10
-        version: 0.3.10(react@19.3.1)
+        specifier: 0.4.0
+        version: 0.4.0(react@19.3.1)
       '@orahako/sdk':
-        specifier: 0.3.10
-        version: 0.3.10(react@19.3.1)
+        specifier: 0.4.0
+        version: 0.4.0(react@19.3.1)
 
 packages:
 
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
-
-  '@capacitor/core@9.1.1':
-    resolution: {integrity: sha512-0gHa12oHr3CPG7MzzPY9psCKDJlcyCNNRE3PEJ7ZaiH+TZs9lZM8kve9p/sJM2YPGLSnOzCNUoCoJH2+JtZqzQ==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -361,13 +358,13 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@orahako/cli@0.3.10':
-    resolution: {integrity: sha512-dquCGvRiLlXh7XKCf4Be04hITMT538qYIfZi7yTTxbPxoUdgyRgYa0+LkbRmMKoWbfHR2rUAO9PVrPZnFIijQg==}
+  '@orahako/cli@0.4.0':
+    resolution: {integrity: sha512-a04F2Sl4Pupm7lwyYFdG1EELqJ7XcLUI/811vGj0YnXmGVWuaUcbp9xEsq13RruKoXD0ZKLzaTFl2lMk6wLaLw==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@orahako/sdk@0.3.10':
-    resolution: {integrity: sha512-S+asA0rMTQNpltOG6MTQ0tPjOzPSGKRUcz3Sa4esGjzaJkKC75xFYE9hfcXeJpsjNFIHyvxSW7OtlWQJQbM1FA==}
+  '@orahako/sdk@0.4.0':
+    resolution: {integrity: sha512-7JBZhGQHUV0iuQCji//BAzCNyfogv1PiUm5rLwp6VcnnELk+kFpaCX2mum7HxQRfG+D09xNELhc1PtZwcHuNbQ==}
     peerDependencies:
       react: ^19.2.0
 
@@ -594,19 +591,12 @@ packages:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
-  tslib@2.9.1:
-    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
-
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
 
 snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
-
-  '@capacitor/core@9.1.1':
-    dependencies:
-      tslib: 2.9.1
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -705,9 +695,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@orahako/cli@0.3.10(react@19.3.1)':
+  '@orahako/cli@0.4.0(react@19.3.1)':
     dependencies:
-      '@orahako/sdk': 0.3.10(react@19.3.1)
+      '@orahako/sdk': 0.4.0(react@19.3.1)
       '@tailwindcss/postcss': 4.3.5
       esbuild: 0.28.2
       fflate: 0.8.3
@@ -717,9 +707,8 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@orahako/sdk@0.3.10(react@19.3.1)':
+  '@orahako/sdk@0.4.0(react@19.3.1)':
     dependencies:
-      '@capacitor/core': 9.1.1
       react: 19.3.1
       semver: 7.8.6
 
@@ -906,7 +895,5 @@ snapshots:
   tailwindcss@4.3.5: {}
 
   tapable@2.3.6: {}
-
-  tslib@2.9.1: {}
 
   tw-animate-css@1.4.0: {}
