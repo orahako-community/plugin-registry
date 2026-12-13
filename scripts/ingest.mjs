@@ -273,7 +273,7 @@ function main() {
     : Array.isArray(existingMeta?.versions?.[0]?.platforms) &&
         existingMeta.versions[0].platforms.length > 0
       ? [...existingMeta.versions[0].platforms]
-      : [...PLATFORMS]
+      : ["web", "native"]
 
   const publishedAt = options["published-at"] ?? nowIsoUtc()
   const release = buildReleaseEntry(manifest, {

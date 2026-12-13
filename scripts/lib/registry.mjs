@@ -415,7 +415,19 @@ function validateReleaseMetadata(raw, pluginId, repository, where, issues) {
         seen.add(platform)
       }
     }
-    if (valid) platforms = [...raw.platforms]
+    if (valid) {
+      const expanded = [...raw.platforms]
+      if ((expanded.includes("native") || expanded.includes("*")) && !expanded.includes("android")) {
+        expanded.push("android")
+      }
+      if (expanded.includes("*") && !expanded.includes("web")) {
+        expanded.push("web")
+      }
+      if (expanded.includes("android") && !expanded.includes("native")) {
+        expanded.push("native")
+      }
+      platforms = expanded
+    }
   }
 
   let formFactors

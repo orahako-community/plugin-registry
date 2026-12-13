@@ -17,7 +17,7 @@ export const DEFAULT_TRUST_LEVEL = "verified"
 export const RESERVED_ID_PREFIX = "orahako."
 export const GITHUB_REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/
 export const SOURCE_REF_PATTERN = /^[A-Za-z0-9._/@+-]{1,128}$/
-export const PLATFORMS = ["web", "android"]
+export const PLATFORMS = ["web", "android", "harmony", "ios", "desktop", "native", "*"]
 export const FORM_FACTORS = ["desktop", "mobile"]
 export const DISTRIBUTION_BASE_URL = (
   process.env.DISTRIBUTION_BASE_URL || "https://orahako-cdn.uwen.me"
