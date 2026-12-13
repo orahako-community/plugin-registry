@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process"
 import path from "node:path"
-import { DIST_DIR, buildIndex } from "./lib/registry.mjs"
+import { DIST_DIR, buildIndex, expandPublicPlatforms } from "./lib/registry.mjs"
 import { reportError } from "./lib/rules.mjs"
 
 const ROOT_DIR = path.resolve(DIST_DIR, "..")
@@ -99,9 +99,11 @@ function main() {
         continue
       }
       for (const field of IMMUTABLE_RELEASE_FIELDS) {
-        if (!stableEqual(baseRelease[field], headRelease[field])) {
+        const baseValue =
+          field === "platforms" ? expandPublicPlatforms(baseRelease[field]) : baseRelease[field]
+        if (!stableEqual(baseValue, headRelease[field])) {
           failures.push(
-            `Published release ${label} mutated immutable field "${field}" (${JSON.stringify(baseRelease[field])} -> ${JSON.stringify(headRelease[field])})`
+            `Published release ${label} mutated immutable field "${field}" (${JSON.stringify(baseValue)} -> ${JSON.stringify(headRelease[field])})`
           )
         }
       }

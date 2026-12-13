@@ -314,6 +314,21 @@ export function validatePluginMetadata(raw, fileName, issues) {
   }
 }
 
+export function expandPublicPlatforms(rawPlatforms) {
+  if (!Array.isArray(rawPlatforms)) return rawPlatforms
+  const expanded = [...rawPlatforms]
+  if ((expanded.includes("native") || expanded.includes("*")) && !expanded.includes("android")) {
+    expanded.push("android")
+  }
+  if (expanded.includes("*") && !expanded.includes("web")) {
+    expanded.push("web")
+  }
+  if (expanded.includes("android") && !expanded.includes("native")) {
+    expanded.push("native")
+  }
+  return expanded
+}
+
 function validateReleaseMetadata(raw, pluginId, repository, where, issues) {
   const start = issues.length
   if (!isPlainObject(raw)) {
@@ -415,19 +430,7 @@ function validateReleaseMetadata(raw, pluginId, repository, where, issues) {
         seen.add(platform)
       }
     }
-    if (valid) {
-      const expanded = [...raw.platforms]
-      if ((expanded.includes("native") || expanded.includes("*")) && !expanded.includes("android")) {
-        expanded.push("android")
-      }
-      if (expanded.includes("*") && !expanded.includes("web")) {
-        expanded.push("web")
-      }
-      if (expanded.includes("android") && !expanded.includes("native")) {
-        expanded.push("native")
-      }
-      platforms = expanded
-    }
+    if (valid) platforms = expandPublicPlatforms(raw.platforms)
   }
 
   let formFactors
