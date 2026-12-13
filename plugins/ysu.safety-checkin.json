@@ -12,6 +12,30 @@
   "trust": "verified",
   "versions": [
     {
+      "version": "1.0.1",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "wx.ysu.edu.cn"
+      ],
+      "inject": [
+        "ui",
+        "slots",
+        "router",
+        "i18n",
+        "storage",
+        "http"
+      ],
+      "platforms": [
+        "*"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.safety-checkin/1.0.1.zip",
+      "sha256": "5954ba45a1a0968fc22635526ad4da9a11e093fcdb015a127ad11114cd8bb99f",
+      "size": 20071,
+      "publishedAt": "2026-12-13T21:06:26Z",
+      "sourceRef": "ysu.safety-checkin@1.0.1"
+    },
+    {
       "version": "1.0.0",
       "apiVersion": 1,
       "minAppVersion": "0.15.0",
