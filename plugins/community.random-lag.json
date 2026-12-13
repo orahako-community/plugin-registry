@@ -20,8 +20,7 @@
         "navigation"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.random-lag/1.0.0.zip",
       "sha256": "8504bfe843465d31e90b35ec5978704dd32b2aa48f1f12aa48dac046c74a1475",

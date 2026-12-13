@@ -20,8 +20,7 @@
         "storage"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.game-2048/1.0.0.zip",
       "sha256": "52e14056785af118f719925f0354fa5ac6a7135651ff7a28ada1ce9ff23a59ed",

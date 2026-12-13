@@ -33,8 +33,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.8.zip",
       "sha256": "777517eeff2cef7b340f9ab9ee008d6e865d7ea1dbe47fda3baa8e57a619fb85",
@@ -64,8 +63,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.7.zip",
       "sha256": "5ded50daec52d68e6730e174ff0c19d722b8573df714594127c6488981f58e0f",
@@ -95,8 +93,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.6.zip",
       "sha256": "72a021ee36c3a17ce0b80423c9ccb703ccc45c8acf796f7ad5334465b64c7f1d",
@@ -126,8 +123,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.5.zip",
       "sha256": "55f57490893a19e45abdce0e1649ec6bce3fd4df5aa514495c7fc1c3d2db6965",
@@ -157,8 +153,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.4.zip",
       "sha256": "1f2dfeebca20efcccc17b67500f136cd18d5a058e4743e1ffe5b9347cc273075",
@@ -188,8 +183,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.3.zip",
       "sha256": "6c6776b306911dd10724f38165f2b76afa4a6fcc9b472d85b48aefb208540e05",
@@ -219,8 +213,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.2.zip",
       "sha256": "7d0d9d2556cba11c80775c76a4ff9b14bd0e887d3a840fa27f70b0cc02fecdf6",
@@ -250,8 +243,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.1.zip",
       "sha256": "c280dcfabd4704d52e196adda9acae69befc1455caec2af32bf5d3d6c21f4196",
@@ -275,8 +267,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.1.0.zip",
       "sha256": "38b213a2b55b8f363a936014a698e44768fc694baf23d867977531922ed9a743",
@@ -300,8 +291,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.0.1.zip",
       "sha256": "fc6ebdcc551961de4106a92dcc3c34697ff3d28d64965de19e3cb2797812c4b2",
@@ -326,8 +316,7 @@
         "native"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/orahako.skbird/1.0.0.zip",
       "sha256": "95f7eaaf562daf9d213833be23d2c9598cd5bd7cdf2a4804135160ef7d02df49",

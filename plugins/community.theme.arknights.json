@@ -19,8 +19,7 @@
         "ui"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.arknights/1.0.2.zip",
       "sha256": "6104902434c78eeb1e278deed78007913c60d90887230ac3ba4b43da8e6bd24f",
@@ -35,8 +34,7 @@
         "ui"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.arknights/1.0.1.zip",
       "sha256": "a5f7ae2d6108d0de4518f6f497d3f02540ad87d76d0a847324647fde951ae5d9",
@@ -52,8 +50,7 @@
         "ui"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.arknights/1.0.0.zip",
       "sha256": "db19e41dd248e60bd542d2290c8ba44921fa45ae89f938c9745071a3c00cad84",

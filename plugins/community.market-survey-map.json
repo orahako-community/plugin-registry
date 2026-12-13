@@ -19,8 +19,7 @@
         "storage"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "formFactors": [
         "desktop"

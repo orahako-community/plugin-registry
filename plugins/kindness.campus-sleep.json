@@ -21,8 +21,7 @@
         "navigation"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/kindness.campus-sleep/1.0.0.zip",
       "sha256": "3b97b1c3ef81eeee243f9123f4ec160dd99bac6dbf8f6393156a63dc5b3a5300",

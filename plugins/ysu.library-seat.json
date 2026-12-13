@@ -30,8 +30,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.1.2.zip",
       "sha256": "83b47a1609b92b555fddb25f427ea52d808dd302ea01b5319097a46f4e2f367c",
@@ -58,8 +57,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.1.1.zip",
       "sha256": "db25c37f97c31e19d209cf9ffcefac06c513eecb9066ab7ff3f3e2852143e6fd",
@@ -86,8 +84,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.1.0.zip",
       "sha256": "b1dc64ac2fa60f2fdf5f7940d0d490c70166a842c7c4ca105b5a995d50452441",
@@ -114,8 +111,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.0.5.zip",
       "sha256": "1e9305b4297049a257a3b72aaa365465d0e9c872298304fd6add71cb4ebabdb8",
@@ -141,8 +137,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.0.4.zip",
       "sha256": "9c2d0a1c44d4d3757098115682b9d2b9271383d75c394118c7a9c202e52fd338",
@@ -168,8 +163,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.0.3.zip",
       "sha256": "303e9d9a769a7074780358f8962ab971a32906aed525e72bff3499cdd70418eb",
@@ -196,8 +190,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.0.2.zip",
       "sha256": "a59acfc06a270a0c1607fbfe58848e244cde9f852dc399cd3fc5d4003f3ea8dc",
@@ -224,8 +217,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.0.1.zip",
       "sha256": "379812cc7f2d309d34de300b4ae006366948ff912f7083a8cdba51f2b702c2b9",
@@ -251,8 +243,7 @@
         "ysu.provider": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.library-seat/1.0.0.zip",
       "sha256": "766abb00dcc640a9b9e252dd1d8dcb610d80f4527371a20eb213ed84f24e3991",

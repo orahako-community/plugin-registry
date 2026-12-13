@@ -22,8 +22,7 @@
         "packageRuntime"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.appearance-library/1.0.0.zip",
       "sha256": "6e9494d4477fcaeb5a80b31fa20579d63754f4d263b9ede4c92471fcbe8113cb",

@@ -29,7 +29,7 @@ on:
         default: ""
         type: string
       platforms:
-        description: "Optional comma-separated platforms (e.g. web or web,android)"
+        description: "Optional comma-separated platforms (e.g. *, web, native, or web,native)"
         required: false
         default: ""
         type: string

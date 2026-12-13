@@ -19,8 +19,7 @@
         "assets"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.yuna/1.2.2.zip",
       "sha256": "ebe64642dad4a1dd1a139794af43719eb2cfcfb2a9ce8bec519f37dab771951b",
@@ -36,8 +35,7 @@
         "assets"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.yuna/1.2.1.zip",
       "sha256": "ed5b5de32b869a5f4529e5bbc1bc17fe57e46d5c932d34ca978752bf8a440cd8",
@@ -53,8 +51,7 @@
         "assets"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.yuna/1.2.0.zip",
       "sha256": "5f55a5e1a393adc49889dc66350a583a51f6269b4e0964e7ade607dad2847547",
@@ -70,8 +67,7 @@
         "assets"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.yuna/1.1.0.zip",
       "sha256": "005a0c227ac66665d33afa761a08ac129b68eb2d0161bfbff15a0ed825bfe0af",
@@ -88,8 +84,7 @@
         "assets"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.theme.yuna/1.0.0.zip",
       "sha256": "1283f34a0927fb37cc2a9735942f75ba0071c89cd0cc52204e5ca358fa45f3cf",

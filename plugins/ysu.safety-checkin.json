@@ -27,8 +27,7 @@
         "http"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.safety-checkin/1.0.0.zip",
       "sha256": "57de04597e9ed84eec0da5883694b2982fef3d23103d9eb5467c4b9d7eba1f3d",

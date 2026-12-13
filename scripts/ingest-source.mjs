@@ -20,7 +20,7 @@ Options:
   --ref <commit-or-tag>      Pinned commit SHA or tag (required)
   --source-path <path>       Plugin directory inside repository (optional)
   --changelog <text>         Release note for this version
-  --platforms <a,b>          Comma-separated platforms (web,android)
+  --platforms <a,b>          Comma-separated platforms (e.g. *, web, native, web,native)
   --homepage <url>           HTTPS homepage URL (defaults to repository URL)
   --trust <level>            verified | unreviewed (new plugin; default: verified)
   --categories <a,b>         Comma-separated categories (new plugin)

@@ -27,8 +27,7 @@
         "provider"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.bus/1.0.0.zip",
       "sha256": "b590292739e9bc123a6283d71957b0183038f97975aea8333fcd2c173868b68e",

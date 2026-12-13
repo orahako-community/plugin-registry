@@ -28,8 +28,7 @@
         "query"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/kindness.epay/1.0.5.zip",
       "sha256": "e294add7585b222b42ee410df7cc2c3b8d439882bc98dd0f9b08cac545b5f900",
@@ -55,8 +54,7 @@
         "query"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/kindness.epay/1.0.4.zip",
       "sha256": "35e9e1946d8cb348d6d2061dc9e99112b4f2fb8231ccea7865d9417472bfb2ca",
@@ -83,8 +81,7 @@
         "query"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/kindness.epay/1.0.1.zip",
       "sha256": "1b088e964ef39413f0574d93d5891ed9ad393dea4ced3ae6f4d2126e8bab880a",

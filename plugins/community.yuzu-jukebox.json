@@ -31,8 +31,7 @@
         "orahako.shell": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.2.1.zip",
       "sha256": "37d2a04cd7e1978492f8e3bd84671dc70d842793e66fd15ca8054baa99032216",
@@ -62,8 +61,7 @@
         "orahako.shell": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.2.0.zip",
       "sha256": "5d530c4ab2f895383c5bd3b0db72de3bf0d507fb5c27409edb1270c4eb387e36",
@@ -93,8 +91,7 @@
         "orahako.shell": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.1.2.zip",
       "sha256": "141937279f2e778420923697bcfee1da82ef8675c9f9148b6890a5d9010c74b6",
@@ -124,8 +121,7 @@
         "orahako.shell": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.1.1.zip",
       "sha256": "829bf5d0fe627a588c199d34b2181a21248232a855c84443d91708b5df04fd91",
@@ -154,8 +150,7 @@
         "orahako.shell": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.1.0.zip",
       "sha256": "e9112837e2fd9450e934625c174e45fef643ed840cb072950044ba24dfb49880",
@@ -184,8 +179,7 @@
         "orahako.shell": "^1.0.0"
       },
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.yuzu-jukebox/1.0.0.zip",
       "sha256": "107fb8f1a6528ff5c01980635b9f6d250680399f4a3b9e34d3fd362cb896b551",

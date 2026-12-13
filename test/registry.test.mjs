@@ -23,7 +23,7 @@ function makeRelease(pluginId = "example.demo", version = "1.0.0", overrides = {
   return {
     version,
     apiVersion: 1,
-    platforms: ["web", "android"],
+    platforms: ["*"],
     zipUrl: expectedZipUrl(pluginId, version),
     sha256: "a".repeat(64),
     size: 1024,
@@ -412,5 +412,18 @@ test("source-builder strips secrets from child env and requires frozen lockfiles
     })
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true })
+  }
+})
+
+test("validatePluginMetadata preserves declared platform targets without expansion", () => {
+  for (const platforms of [["*"], ["native"], ["web", "native"], ["android"], ["harmony"]]) {
+    const issues = []
+    const validated = validatePluginMetadata(
+      makeRawPlugin({ versions: [makeRelease("example.demo", "1.0.0", { platforms })] }),
+      "example.demo.json",
+      issues
+    )
+    assert.deepEqual(issues, [])
+    assert.deepEqual(validated.versions[0].platforms, platforms)
   }
 })

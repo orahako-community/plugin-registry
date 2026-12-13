@@ -26,8 +26,7 @@
         "storage"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.campus-charge/1.0.2.zip",
       "sha256": "1237724b74029d7ed77945a320664f082d171b294e24751eada1b86164867591",
@@ -46,8 +45,7 @@
         "storage"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.campus-charge/1.0.1.zip",
       "sha256": "458591dc5131640e8cd80a694ae3959f35fbb2b2b1b5bffe6737d773c569a26f",
@@ -66,8 +64,7 @@
         "storage"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.campus-charge/1.0.0.zip",
       "sha256": "98e6d04c24e25bf46bdb90adb19a168ace7ac98ac3ebad2c8de1c071c5f00248",

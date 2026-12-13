@@ -32,7 +32,7 @@ source provenance (sourceRef), and validates the registry index and archive.
 Options:
   --source-ref <ref>       Pinned git commit SHA or tag in the plugin repository
   --changelog <text>       Release note for this version
-  --platforms <a,b>        Comma-separated platforms (default: previous release or web,android)
+  --platforms <a,b>        Comma-separated platforms (default: previous release or *)
   --published-at <iso>     ISO-8601 UTC timestamp (default: current UTC time)
   --trust <level>          verified | unreviewed (new plugin; default: verified)
   --repository <owner/repo> GitHub repository slug (new plugin; inferred from homepage)
@@ -273,7 +273,7 @@ function main() {
     : Array.isArray(existingMeta?.versions?.[0]?.platforms) &&
         existingMeta.versions[0].platforms.length > 0
       ? [...existingMeta.versions[0].platforms]
-      : ["web", "native"]
+      : ["*"]
 
   const publishedAt = options["published-at"] ?? nowIsoUtc()
   const release = buildReleaseEntry(manifest, {

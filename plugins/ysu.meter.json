@@ -27,8 +27,7 @@
         "http"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.meter/1.1.1.zip",
       "sha256": "a73d12fecddcf1327d6745481aa47abddca9c9d3fa9a8a429a7107e5d9e2e107",
@@ -51,8 +50,7 @@
         "http"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.meter/1.1.0.zip",
       "sha256": "5ecca2bbb2ffa384eea0cba09642bdb66deb022209ccfc4382ffc087459209d2",
@@ -75,8 +73,7 @@
         "http"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.meter/1.0.0.zip",
       "sha256": "6ca5d1257f9aa19590c3daa6de152444ce11160862a0be3b166fc6444c744181",

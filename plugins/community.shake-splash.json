@@ -20,8 +20,7 @@
         "assets"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.shake-splash/1.1.0.zip",
       "sha256": "dd9713428f79af95a378839ed4c576f7dca022520c35ae0eb794d3130c64f562",
@@ -39,8 +38,7 @@
         "router"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.shake-splash/1.0.0.zip",
       "sha256": "4f7ab688b45e4a39ed154d81bd9e97ebca33ff9c8798563a10074bedaa950eb7",

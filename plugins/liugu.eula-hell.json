@@ -22,8 +22,7 @@
         "ui"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.eula-hell/1.1.0.zip",
       "sha256": "9ec6f4bae3a48c00712bb6b9a1a7156c367148fe3bb3955fad9406635a3e523d",
@@ -44,8 +43,7 @@
         "ui"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.eula-hell/1.0.0.zip",
       "sha256": "bfe78d682a51fc5866b19a5377f716fb43e2c9856fb240cfa99a370e2b5c2178",

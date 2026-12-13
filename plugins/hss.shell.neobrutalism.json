@@ -25,8 +25,7 @@
         "assets"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/hss.shell.neobrutalism/1.0.0.zip",
       "sha256": "e8c2f39d96246bae1d57c185ed194865c74238e9cb0f89e8de5d1d11cdee089c",

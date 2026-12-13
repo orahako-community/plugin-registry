@@ -22,8 +22,7 @@
         "ui"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.gravity-chaos/1.1.0.zip",
       "sha256": "f2c10f431f044e96cb12dde28040bd0d48081a3491312b60120fd02d096a1128",
@@ -44,8 +43,7 @@
         "ui"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/liugu.gravity-chaos/1.0.0.zip",
       "sha256": "a49bf1644228036929c76831260500f59dbb9d011043b7a329f1a51fd607a854",

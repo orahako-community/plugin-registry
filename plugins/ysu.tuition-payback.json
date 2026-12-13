@@ -28,8 +28,7 @@
         "provider"
       ],
       "platforms": [
-        "web",
-        "android"
+        "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.tuition-payback/1.0.0.zip",
       "sha256": "744140543c4befc4776749566e44d7f0e22efffc69729cc62a614ceedf227e26",

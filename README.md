@@ -95,7 +95,7 @@ Release fields:
 | `customHosts` | Optional boolean (`true` when connecting to user-configured external servers) |
 | `inject`, `provides` | Optional unique root service names |
 | `requires` | Optional plugin ID to SemVer range map |
-| `platforms` | Non-empty subset of `web` and `android` |
+| `platforms` | Non-empty unique subset of `*`, `web`, `native`, `android`, `harmony`, `ios`, `desktop` (use `["*"]` for cross-platform releases) |
 | `formFactors` | Optional subset of `desktop` and `mobile` |
 | `zipUrl` | Cloudflare R2 URL (`https://orahako-cdn.uwen.me/plugins/<id>/<version>.zip`) |
 | `sha256`, `size` | Exact SHA-256 and byte size of the release ZIP |
