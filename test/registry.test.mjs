@@ -397,7 +397,7 @@ test("source-builder strips secrets from child env and requires frozen lockfiles
         "install",
         "--frozen-lockfile",
         "--ignore-scripts",
-        "--config.minimum-release-age-exclude=@orahako/*",
+        "--config.minimum-release-age=0",
       ],
       cwd: pnpmLockDir,
     })

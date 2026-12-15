@@ -90,7 +90,7 @@ export function resolveDependencyInstallPlan(repoDir, targetDir, label = "source
     "install",
     "--frozen-lockfile",
     "--ignore-scripts",
-    "--config.minimum-release-age-exclude=@orahako/*",
+    "--config.minimum-release-age=0",
   ]
   if (fs.existsSync(path.join(repoDir, "pnpm-lock.yaml"))) {
     return {
