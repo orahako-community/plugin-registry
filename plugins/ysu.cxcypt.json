@@ -1,0 +1,43 @@
+{
+  "id": "ysu.cxcypt",
+  "name": "双创学分",
+  "summary": "燕山大学创新创业学分汇总、申报记录、认定记录与竞赛活动库查询",
+  "author": "Youwenqwq",
+  "homepage": "https://github.com/Youwenqwq/orahako-plugins",
+  "categories": [
+    "campus"
+  ],
+  "repository": "Youwenqwq/orahako-plugins",
+  "sourcePath": "plugins/ysu-cxcypt",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "cxcypt.ysu.edu.cn"
+      ],
+      "inject": [
+        "ui",
+        "slots",
+        "router",
+        "i18n",
+        "provider",
+        "session",
+        "query"
+      ],
+      "requires": {
+        "ysu.provider": "^1.0.0"
+      },
+      "platforms": [
+        "*"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.cxcypt/1.0.0.zip",
+      "sha256": "d01cee1e6364f282c6f88347f96b296481a18d94a6dd38a2ce0df7849b76eb41",
+      "size": 26564,
+      "publishedAt": "2026-12-16T12:27:36Z",
+      "sourceRef": "ysu.cxcypt@1.0.0"
+    }
+  ]
+}
