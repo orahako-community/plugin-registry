@@ -1,0 +1,43 @@
+{
+  "id": "ysu.xgxt",
+  "name": "综合测评",
+  "summary": "燕山大学综合测评成绩、指标对比、历年总览与学业成绩报告",
+  "author": "Youwenqwq",
+  "homepage": "https://github.com/Youwenqwq/orahako-plugins",
+  "categories": [
+    "campus"
+  ],
+  "repository": "Youwenqwq/orahako-plugins",
+  "sourcePath": "plugins/ysu-xgxt",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "xgxt.ysu.edu.cn"
+      ],
+      "inject": [
+        "ui",
+        "slots",
+        "router",
+        "i18n",
+        "provider",
+        "session",
+        "query"
+      ],
+      "requires": {
+        "ysu.provider": "^1.0.0"
+      },
+      "platforms": [
+        "*"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.xgxt/1.0.0.zip",
+      "sha256": "bffdb9961d1a5ee51f27b17724fce10aa87117026e2a57e5925756f8317a9048",
+      "size": 25553,
+      "publishedAt": "2026-12-16T12:27:52Z",
+      "sourceRef": "ysu.xgxt@1.0.0"
+    }
+  ]
+}
