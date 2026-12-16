@@ -1,0 +1,41 @@
+{
+  "id": "ysu.ldxt",
+  "name": "劳动教育",
+  "summary": "燕山大学劳动教育学分汇总、劳动记录与活动报名查询",
+  "author": "Youwenqwq",
+  "homepage": "https://github.com/Youwenqwq/orahako-plugins",
+  "categories": [
+    "campus"
+  ],
+  "repository": "Youwenqwq/orahako-plugins",
+  "sourcePath": "plugins/ysu-ldxt",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "ldxt.ysu.edu.cn"
+      ],
+      "inject": [
+        "ui",
+        "i18n",
+        "provider",
+        "session",
+        "query"
+      ],
+      "requires": {
+        "ysu.provider": "^1.0.0"
+      },
+      "platforms": [
+        "*"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.ldxt/1.0.0.zip",
+      "sha256": "cabdcfccdb23b09026e490046a8316eb1b9dbe42b4e9046cc9de3800f4d72815",
+      "size": 23488,
+      "publishedAt": "2026-12-16T12:27:40Z",
+      "sourceRef": "ysu.ldxt@1.0.0"
+    }
+  ]
+}
