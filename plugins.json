@@ -66,7 +66,7 @@
     {
       "id": "community.theme.yuna",
       "name": "YUNA 统一皮肤包",
-      "summary": "YUNA 统一皮肤包，整合 102、蓝灯、明日方舟、红魔馆、红魔馆 2.0 与月影绯纱（绯霜 / 苍蓝）共 7 套主题与自适应联动外壳，全面支持浅色、深色、跟随系统与移动端。",
+      "summary": "整合 YUNA102（2026.12.10）五套网页皮肤（102、蓝灯、明日方舟、红魔馆、红魔馆 2.0 扑克牌桌）与月影绯纱（绯霜 / 苍蓝）共 7 套主题，并内置自适应「YUNA 联动外壳」，随当前主题自动切换对应导航与转场形态，全面支持浅色、深色、跟随系统与移动端规范。",
       "author": "QS-Ling",
       "trust": "verified",
       "repository": "QS-Ling/orahako-plugins",
@@ -186,7 +186,7 @@
     {
       "id": "orahako.skbird",
       "name": "森空鸟",
-      "summary": "热榜、帖子、消息与个人账户。",
+      "summary": "森空鸟热榜、帖子、消息与个人账户。",
       "author": "Youwenqwq",
       "trust": "verified",
       "repository": "Youwenqwq/orahako-plugins",
@@ -809,7 +809,7 @@
     {
       "id": "community.material-expressive",
       "name": "Material 3 Expressive",
-      "summary": "Material 3 Expressive 主题、界面、弹簧动效与交互实验室。原生震动和壁纸取色在支持的宿主上可用。",
+      "summary": "Material 3 Expressive 主题、界面、弹簧动效与交互实验室。在支持的官方 Android 宿主上提供系统触觉反馈。",
       "author": "oaminoac",
       "trust": "verified",
       "repository": "oaminoac/orahako-material-expressive",
@@ -2395,7 +2395,7 @@
     {
       "id": "codes.march7th.fork-cast",
       "name": "吃了么",
-      "summary": "零标签随性就餐决策机 · 大白话直出拍板、双雄转盘对决与盲盒神签",
+      "summary": "大白话随性就餐决策机 · 饿了么不能帮你的，我可以！",
       "author": "HaoxiangXia",
       "trust": "verified",
       "repository": "HaoxiangXia/fork-cast",
