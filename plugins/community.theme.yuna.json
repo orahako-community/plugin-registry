@@ -1,7 +1,7 @@
 {
   "id": "community.theme.yuna",
   "name": "YUNA 统一皮肤包",
-  "summary": "YUNA 统一皮肤包，整合 102、蓝灯、明日方舟、红魔馆、红魔馆 2.0 与月影绯纱（绯霜 / 苍蓝）共 7 套主题与自适应联动外壳，全面支持浅色、深色、跟随系统与移动端。",
+  "summary": "整合 YUNA102（2026.12.10）五套网页皮肤（102、蓝灯、明日方舟、红魔馆、红魔馆 2.0 扑克牌桌）与月影绯纱（绯霜 / 苍蓝）共 7 套主题，并内置自适应「YUNA 联动外壳」，随当前主题自动切换对应导航与转场形态，全面支持浅色、深色、跟随系统与移动端规范。",
   "author": "QS-Ling",
   "homepage": "https://github.com/QS-Ling/orahako-plugins/tree/main/plugins/theme-yuna",
   "categories": [

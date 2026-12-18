@@ -1,7 +1,7 @@
 {
   "id": "community.material-expressive",
   "name": "Material 3 Expressive",
-  "summary": "Material 3 Expressive 主题、界面、弹簧动效与交互实验室。原生震动和壁纸取色在支持的宿主上可用。",
+  "summary": "Material 3 Expressive 主题、界面、弹簧动效与交互实验室。在支持的官方 Android 宿主上提供系统触觉反馈。",
   "author": "oaminoac",
   "homepage": "https://github.com/oaminoac/orahako-material-expressive",
   "categories": [
