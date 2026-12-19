@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T17:01:39Z",
+  "updatedAt": "2026-12-19T17:29:23Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2885,7 +2885,7 @@
     {
       "id": "cn.lixiangjie.terminal",
       "name": "理享界",
-      "summary": "校园共享滑板车助手 · 附近找车、扫码解锁、响铃寻车、临时停车到点自动还车、骑行记录与轨迹",
+      "summary": "校园享车助手 · （需购卡）附近找车、扫码解锁、响铃寻车、临时停车到点自动还车、骑行记录与轨迹",
       "author": "TowelWang",
       "trust": "verified",
       "repository": "TowelWang/LiXiangJie-orahako",
@@ -2896,6 +2896,33 @@
         "general"
       ],
       "versions": [
+        {
+          "version": "1.0.1",
+          "apiVersion": 1,
+          "minAppVersion": "0.7.0",
+          "hosts": [
+            "client3.uqbike.cn",
+            "webrd01.is.autonavi.com",
+            "webrd02.is.autonavi.com",
+            "webrd03.is.autonavi.com",
+            "webrd04.is.autonavi.com"
+          ],
+          "inject": [
+            "ui",
+            "slots",
+            "router",
+            "storage",
+            "http"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/cn.lixiangjie.terminal/1.0.1.zip",
+          "sha256": "0e37cf64e4813ec805d38e0aebfb10369ab38c2a108b4ffcbd0d4a3f4799b9ed",
+          "size": 302863,
+          "publishedAt": "2026-12-19T17:29:23Z",
+          "changelog": "市场简介更新为「校园享车助手 ·（需购卡）」；登录 Token 兼容大小写写法（token: / Token: 会自动规范为 TOKEN:），其余功能不变。"
+        },
         {
           "version": "1.0.0",
           "apiVersion": 1,
