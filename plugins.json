@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T13:14:13Z",
+  "updatedAt": "2026-12-19T11:12:19Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2405,6 +2405,34 @@
         "toybox"
       ],
       "versions": [
+        {
+          "version": "2.1.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "nativeCapabilities": [
+            "native.haptics@1"
+          ],
+          "hosts": [
+            "eat.march7th.codes"
+          ],
+          "customHosts": true,
+          "inject": [
+            "ui",
+            "i18n",
+            "storage",
+            "http",
+            "router",
+            "settings"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/codes.march7th.fork-cast/2.1.0.zip",
+          "sha256": "5718bba876a651c76b45d5d6a1aa4550691d71ccae95a4801438fea4236373df",
+          "size": 1864215,
+          "publishedAt": "2026-12-19T11:12:19Z",
+          "changelog": "v2.1.0 大版本升级：抽取共享前端包统一 Web 与插件架构；修复长中文分享链接二维码容量溢出白屏并禁止静默截断超长菜名；重构纯纸餐券分享海报（去外框、修弱网 Logo 丢失、保留置信度与柔和投影）；内置马善政楷书常用字子集实现零延迟离线手写点单体验。"
+        },
         {
           "version": "1.0.6",
           "apiVersion": 1,
