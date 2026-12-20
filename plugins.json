@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T17:29:23Z",
+  "updatedAt": "2026-12-20T03:21:03Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2896,6 +2896,34 @@
         "general"
       ],
       "versions": [
+        {
+          "version": "1.0.2",
+          "apiVersion": 1,
+          "minAppVersion": "0.7.0",
+          "hosts": [
+            "client3.uqbike.cn",
+            "webrd01.is.autonavi.com",
+            "webrd02.is.autonavi.com",
+            "webrd03.is.autonavi.com",
+            "webrd04.is.autonavi.com"
+          ],
+          "inject": [
+            "ui",
+            "slots",
+            "router",
+            "storage",
+            "http",
+            "appearance"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/cn.lixiangjie.terminal/1.0.2.zip",
+          "sha256": "79d5f7a654f3c24e80b8c2504d9064a919b465cf1c3cd39183e34e958aa1fb9e",
+          "size": 920272,
+          "publishedAt": "2026-12-20T03:21:03Z",
+          "changelog": "地图改为运营区离线底图并自动跟随页面深浅色（去掉手动切换按钮与位置标签）；中心标记改为原版图钉、定位按钮移至右下角、去掉回到默认位置；最高缩放级别调整为 18；新增 appearance 注入（仅读取宿主深浅色）。"
+        },
         {
           "version": "1.0.1",
           "apiVersion": 1,
