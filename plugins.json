@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T03:25:12Z",
+  "updatedAt": "2026-12-21T06:14:48Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2896,6 +2896,34 @@
         "general"
       ],
       "versions": [
+        {
+          "version": "1.0.5",
+          "apiVersion": 1,
+          "minAppVersion": "0.7.0",
+          "hosts": [
+            "client3.uqbike.cn",
+            "webrd01.is.autonavi.com",
+            "webrd02.is.autonavi.com",
+            "webrd03.is.autonavi.com",
+            "webrd04.is.autonavi.com"
+          ],
+          "inject": [
+            "ui",
+            "slots",
+            "router",
+            "storage",
+            "http",
+            "appearance"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/cn.lixiangjie.terminal/1.0.5.zip",
+          "sha256": "717c53ee5fd7a1f6baff12bdcd881b5f05629748af27bb664470efb60e9d394d",
+          "size": 922819,
+          "publishedAt": "2026-12-21T06:14:48Z",
+          "changelog": "修复首页附近地图拖动卡顿：地图车辆点位改为单张自绘画布（离屏圆点贴图 + rAF 节流重绘），不再创建上千个 Leaflet 图层；1000+ 辆列表改为固定行高虚拟滚动，只渲染视口附近十余行，拖动地图后重排列表秒响应。"
+        },
         {
           "version": "1.0.4",
           "apiVersion": 1,
