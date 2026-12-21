@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T03:21:03Z",
+  "updatedAt": "2026-12-21T02:58:08Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2896,6 +2896,34 @@
         "general"
       ],
       "versions": [
+        {
+          "version": "1.0.3",
+          "apiVersion": 1,
+          "minAppVersion": "0.7.0",
+          "hosts": [
+            "client3.uqbike.cn",
+            "webrd01.is.autonavi.com",
+            "webrd02.is.autonavi.com",
+            "webrd03.is.autonavi.com",
+            "webrd04.is.autonavi.com"
+          ],
+          "inject": [
+            "ui",
+            "slots",
+            "router",
+            "storage",
+            "http",
+            "appearance"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/cn.lixiangjie.terminal/1.0.3.zip",
+          "sha256": "8c5dea75093ded8c66bb226464382d443862f24e0b2f858f7d0578d3ec7b6c18",
+          "size": 921002,
+          "publishedAt": "2026-12-21T02:58:08Z",
+          "changelog": "附近页拖动地图自动按新中心找车（去掉「搜索此区域」按钮）；车辆列表改回大号电量圆环 + 响铃/解锁；打开车辆详情只查车辆状态（费率复用、订单复用、详情短缓存），加载更快；修复重新打开后保号循环及时补还车。"
+        },
         {
           "version": "1.0.2",
           "apiVersion": 1,
