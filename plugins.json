@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T06:14:48Z",
+  "updatedAt": "2026-12-21T06:31:08Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2896,6 +2896,34 @@
         "general"
       ],
       "versions": [
+        {
+          "version": "1.0.6",
+          "apiVersion": 1,
+          "minAppVersion": "0.7.0",
+          "hosts": [
+            "client3.uqbike.cn",
+            "webrd01.is.autonavi.com",
+            "webrd02.is.autonavi.com",
+            "webrd03.is.autonavi.com",
+            "webrd04.is.autonavi.com"
+          ],
+          "inject": [
+            "ui",
+            "slots",
+            "router",
+            "storage",
+            "http",
+            "appearance"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/cn.lixiangjie.terminal/1.0.6.zip",
+          "sha256": "2ada51892797267785b48908651c0f25b6d82bcd61036e07d8c2b4a6d0d69973",
+          "size": 922830,
+          "publishedAt": "2026-12-21T06:31:08Z",
+          "changelog": "修复高分屏/缩放页面上车辆点位偏移漂浮：自绘点位画布固定铺满地图容器（原来只设 inset 未设宽高，DPR>1 时画布按物理像素放大显示导致点位漂移）；1.0.5 的拖图性能优化保留。"
+        },
         {
           "version": "1.0.5",
           "apiVersion": 1,
