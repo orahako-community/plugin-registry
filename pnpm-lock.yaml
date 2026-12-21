@@ -174,11 +174,11 @@ importers:
         version: 7.8.6
     devDependencies:
       '@orahako/cli':
-        specifier: 0.7.0
-        version: 0.7.0(react@19.3.1)
+        specifier: 0.8.0
+        version: 0.8.0(react@19.3.1)
       '@orahako/sdk':
-        specifier: 0.7.0
-        version: 0.7.0(react@19.3.1)
+        specifier: 0.8.0
+        version: 0.8.0(react@19.3.1)
 
 packages:
 
@@ -358,13 +358,13 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@orahako/cli@0.7.0':
-    resolution: {integrity: sha512-tQQUgFZaehe6SCVKrZ3CMy08ViQaHnExZwB392aL3zcBt5pVuPJQZ5Nrqs7MmKxXzdZUPDSkDKvhY41TkhxfaQ==}
+  '@orahako/cli@0.8.0':
+    resolution: {integrity: sha512-QZMnij6npGqYvb1DHJiU1hOs6chxv/r9Rqv4hcVv0EhSBMkxDr30bUKvvTR/HVMJku5FfXXSZ4rRRwjwIhncNg==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@orahako/sdk@0.7.0':
-    resolution: {integrity: sha512-gX+8K4seM8Sgn+7gTksAzmAV6BDH9YFHCMNqsw2ZOVAUC/hjtJEiYGGu6X9JqGsL+712EFdZV/qg/+xeF8NneA==}
+  '@orahako/sdk@0.8.0':
+    resolution: {integrity: sha512-DDj0XjXtrKO9nX6wB/i483EgM2coiZHHTYrgEaXudHmr8N+7HPmbaD3/TYwCzl6uIPctrWU3U9Zme32HPyCl3w==}
     peerDependencies:
       react: ^19.2.0
 
@@ -695,9 +695,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@orahako/cli@0.7.0(react@19.3.1)':
+  '@orahako/cli@0.8.0(react@19.3.1)':
     dependencies:
-      '@orahako/sdk': 0.7.0(react@19.3.1)
+      '@orahako/sdk': 0.8.0(react@19.3.1)
       '@tailwindcss/postcss': 4.3.5
       esbuild: 0.28.2
       fflate: 0.8.3
@@ -707,7 +707,7 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@orahako/sdk@0.7.0(react@19.3.1)':
+  '@orahako/sdk@0.8.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
       semver: 7.8.6
