@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T02:58:08Z",
+  "updatedAt": "2026-12-21T03:25:12Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -2896,6 +2896,34 @@
         "general"
       ],
       "versions": [
+        {
+          "version": "1.0.4",
+          "apiVersion": 1,
+          "minAppVersion": "0.7.0",
+          "hosts": [
+            "client3.uqbike.cn",
+            "webrd01.is.autonavi.com",
+            "webrd02.is.autonavi.com",
+            "webrd03.is.autonavi.com",
+            "webrd04.is.autonavi.com"
+          ],
+          "inject": [
+            "ui",
+            "slots",
+            "router",
+            "storage",
+            "http",
+            "appearance"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/cn.lixiangjie.terminal/1.0.4.zip",
+          "sha256": "1100501cce1ebe8df0a4cf51bbd78a9af93dd79f5a867859c28dba0eb51b57cd",
+          "size": 921560,
+          "publishedAt": "2026-12-21T03:25:12Z",
+          "changelog": "首页扩展槽新增「宏萌智行」快捷入口，点一下直接进附近找车；附近车辆一次拉取整个车辆池缓存 60 秒，列表一次铺出半径内全部 1000+ 辆，拖地图/换半径本地秒筛不再反复扫接口；地图点位改按电量着色（绿 ≥60% / 橙 ≥25% / 红 <25%），与列表电量圆环一致。"
+        },
         {
           "version": "1.0.3",
           "apiVersion": 1,
