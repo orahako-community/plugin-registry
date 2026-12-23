@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T06:31:08Z",
+  "updatedAt": "2026-12-23T07:48:38Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -3089,6 +3089,43 @@
           "size": 302769,
           "publishedAt": "2026-12-19T17:01:39Z",
           "changelog": "首个正式版：附近车辆地图与运营区、扫码识车、查车响铃与解锁、还车复核、临时停车（默认 9 分钟自动还车并重新解锁）、骑行记录/轨迹/计费明细、骑行卡与账户管理，并接入全局骑行底栏。"
+        }
+      ]
+    },
+    {
+      "id": "campus.couple-schedule",
+      "name": "CP课表",
+      "summary": "订阅 TA 的 Orahako 日历，实时查看 TA 的上课/考试状态与进度，并在同一张时间轴上对照双人课表与考试倒计时。",
+      "author": "HaoxiangXia",
+      "trust": "verified",
+      "repository": "HaoxiangXia/orahako-couple-schedule",
+      "homepage": "https://github.com/HaoxiangXia/orahako-couple-schedule",
+      "categories": [
+        "campus"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0",
+          "hosts": [
+            "orahako.welain.com"
+          ],
+          "inject": [
+            "ui",
+            "router",
+            "i18n",
+            "storage",
+            "http"
+          ],
+          "platforms": [
+            "*"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/campus.couple-schedule/1.0.0.zip",
+          "sha256": "56355b3d3c2d6bc38fd166762865ab188f458a21e05c31451700b24f55c0d542",
+          "size": 25391,
+          "publishedAt": "2026-12-23T07:48:38Z",
+          "changelog": "首个正式版：订阅 TA 的 Orahako 日历，实时查看上课/考试状态与进度，并在同一张时间轴上对照双人课表与考试倒计时。"
         }
       ]
     }
