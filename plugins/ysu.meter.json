@@ -12,6 +12,30 @@
   "trust": "verified",
   "versions": [
     {
+      "version": "1.1.2",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "xqh5.17wanxiao.com"
+      ],
+      "inject": [
+        "ui",
+        "slots",
+        "router",
+        "i18n",
+        "storage",
+        "http"
+      ],
+      "platforms": [
+        "*"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/ysu.meter/1.1.2.zip",
+      "sha256": "3935cf7a71dd6132ddbbc31951255ddfd8d0c4d4b65d5df066dcd541b8cbf2a0",
+      "size": 12270,
+      "publishedAt": "2026-12-23T11:42:23Z",
+      "sourceRef": "ysu.meter@1.1.2"
+    },
+    {
       "version": "1.1.1",
       "apiVersion": 1,
       "minAppVersion": "0.15.0",
