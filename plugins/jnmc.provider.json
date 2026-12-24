@@ -1,7 +1,7 @@
 {
   "id": "jnmc.provider",
   "name": "济宁医学院教务",
-  "summary": "济宁医学院乘方教务系统 Provider（支持课表、作息时间、成绩与绩点统计、考试安排、学籍信息、培养方案与学籍预警）",
+  "summary": "济宁医学院乘方教务系统 Provider（支持课表与分组/连节合并、未排课任务、成绩与分析统计、考试安排、学籍信息、培养方案与预警、创新学分/第二课堂、教师评价）",
   "author": "HaoxiangXia",
   "homepage": "https://github.com/HaoxiangXia/orahako-jnmc-provider",
   "categories": [
@@ -11,6 +11,35 @@
   "repository": "HaoxiangXia/orahako-jnmc-provider",
   "trust": "verified",
   "versions": [
+    {
+      "version": "1.1.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "hosts": [
+        "210.44.16.13"
+      ],
+      "inject": [
+        "i18n",
+        "storage",
+        "providers",
+        "http",
+        "session",
+        "query"
+      ],
+      "platforms": [
+        "*"
+      ],
+      "formFactors": [
+        "desktop",
+        "mobile"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/jnmc.provider/1.1.0.zip",
+      "sha256": "caf3b903db856a186308d4cc3d6082bfd32424929a947bdd104ae4a2bc1c5e02",
+      "size": 53662,
+      "publishedAt": "2026-12-24T14:45:01Z",
+      "changelog": "课表支持同时间实验分组（备注展示分组与教师）与连续节次自动合并；新增未排课任务查询、成绩分析统计与 5.0 绩点标尺、学业完成度重算、创新学分/第二课堂及教师评价功能切片",
+      "sourceRef": "v1.1.0"
+    },
     {
       "version": "1.0.1",
       "apiVersion": 1,
