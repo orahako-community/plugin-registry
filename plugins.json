@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T14:45:01Z",
+  "updatedAt": "2026-12-26T19:03:41Z",
   "plugins": [
     {
       "id": "community.theme.arknights",
@@ -3177,6 +3177,44 @@
           "size": 25391,
           "publishedAt": "2026-12-23T07:48:38Z",
           "changelog": "首个正式版：订阅 TA 的 Orahako 日历，实时查看上课/考试状态与进度，并在同一张时间轴上对照双人课表与考试倒计时。"
+        }
+      ]
+    },
+    {
+      "id": "houzijun3.theme.qinghui",
+      "name": "沉浸光感主题",
+      "summary": "仅限支持系统沉浸光感的 HarmonyOS API 26+ 手机。使用 ArkUI 原生底栏、返回按钮和菜单，支持深色模式与动态取色。",
+      "author": "houzijun3",
+      "trust": "verified",
+      "repository": "houzijun3/orahako-theme-immersive",
+      "homepage": "https://github.com/houzijun3/orahako-theme-immersive",
+      "icon": "assets/icon.png",
+      "categories": [
+        "theme"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "minAppVersion": "0.15.0-rc.4",
+          "nativeCapabilities": [
+            "native.immersive-material@1"
+          ],
+          "inject": [
+            "native",
+            "ui"
+          ],
+          "platforms": [
+            "harmony"
+          ],
+          "formFactors": [
+            "mobile"
+          ],
+          "zipUrl": "https://orahako-cdn.uwen.me/plugins/houzijun3.theme.qinghui/1.0.0.zip",
+          "sha256": "49791d25178a0c0fc523295fe96dfbaa1e1d31bd4809b992cccc175f4606e644",
+          "size": 36524,
+          "publishedAt": "2026-12-26T19:03:41Z",
+          "changelog": "首次发布沉浸光感主题。支持 ArkUI 悬浮底栏、返回按钮和菜单，跟随系统材质等级、深色模式与动态取色。仅适用于包含原生接口的 HarmonyOS API 26+ 手机。"
         }
       ]
     }
