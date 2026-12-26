@@ -1,0 +1,39 @@
+{
+  "id": "houzijun3.theme.qinghui",
+  "name": "沉浸光感主题",
+  "summary": "仅限支持系统沉浸光感的 HarmonyOS API 26+ 手机。使用 ArkUI 原生底栏、返回按钮和菜单，支持深色模式与动态取色。",
+  "author": "houzijun3",
+  "homepage": "https://github.com/houzijun3/orahako-theme-immersive",
+  "icon": "assets/icon.png",
+  "categories": [
+    "theme"
+  ],
+  "repository": "houzijun3/orahako-theme-immersive",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0-rc.4",
+      "nativeCapabilities": [
+        "native.immersive-material@1"
+      ],
+      "inject": [
+        "native",
+        "ui"
+      ],
+      "platforms": [
+        "harmony"
+      ],
+      "formFactors": [
+        "mobile"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/houzijun3.theme.qinghui/1.0.0.zip",
+      "sha256": "49791d25178a0c0fc523295fe96dfbaa1e1d31bd4809b992cccc175f4606e644",
+      "size": 36524,
+      "publishedAt": "2026-12-26T19:03:41Z",
+      "changelog": "首次发布沉浸光感主题。支持 ArkUI 悬浮底栏、返回按钮和菜单，跟随系统材质等级、深色模式与动态取色。仅适用于包含原生接口的 HarmonyOS API 26+ 手机。",
+      "sourceRef": "35a0cc75cccb3fcc2f08b2778ed53d07d40e6ca1"
+    }
+  ]
+}
