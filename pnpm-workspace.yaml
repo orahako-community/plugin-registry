@@ -1,5 +1,5 @@
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@orahako/cli@0.8.1'
-  - '@orahako/sdk@0.8.1'
+  - '@orahako/cli@0.8.2'
+  - '@orahako/sdk@0.8.2'
